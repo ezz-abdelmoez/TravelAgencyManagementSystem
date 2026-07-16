@@ -1,0 +1,342 @@
+﻿<UserControl x:Class="Travel_Company.pages.sub_controller.ViewTaskCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.sub_controller"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" >
+    <Grid>
+
+  
+        
+        <Grid Margin="5" Name="taskGrid" HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="120"></RowDefinition>
+            </Grid.RowDefinitions>
+
+
+
+            <StackPanel>
+
+
+                <Label Content="{lex:Loc Key=task_details}" Grid.ColumnSpan="2"
+               VerticalAlignment="Center" FontSize="24" />
+
+                <Border Name="saveBtn" Height="80" Width="80" 
+                MouseDown="UpdateBtn_OnClick" Style="{DynamicResource imag_border}"
+                Grid.Column="3" Margin="5" ToolTip="{lex:Loc Key=save}">
+                    <Image Source="../../imgs/save.png" ></Image>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -10 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=file_number}"></Label>
+                    </Border>
+
+                    <ComboBox Name="bookCombo"  VerticalAlignment="Center"
+                          Width="300"
+                      ItemsSource="{Binding}"
+                      DisplayMemberPath="booking_name"
+                      SelectedValuePath="booking_id"/>
+                </StackPanel>
+                <Label Name="bookReq" Foreground="Red" Visibility="Collapsed"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -10 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=title}"></Label>
+                    </Border>
+
+                    <TextBox Name="taskTitleTB" Text="" Width="300" VerticalAlignment="Center" 
+                     Grid.Column="1" Grid.Row="2"/>
+                </StackPanel>
+                <Label Name="titleReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -10 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=assigned_to}"></Label>
+                    </Border>
+
+                    <ComboBox Name="assignToCombo"  VerticalAlignment="Center"
+                      ItemsSource="{Binding}"
+                      DisplayMemberPath="contact_f_name"
+                      SelectedValuePath="contact_id"
+                      Width="300" Grid.Column="1" Grid.Row="3"/>
+                </StackPanel>
+                <Label Name="assignReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -10 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=status}"></Label>
+                    </Border>
+
+                    <ComboBox  Name="statusCombo"  VerticalAlignment="Center" 
+                       SelectedIndex="0"
+                       Width="300" Grid.Column="1" Grid.Row="4">
+                        <ComboBoxItem Content="{lex:Loc Key=not_started}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=in_progress}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=completed}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=deferred}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=waiting_on_someone_else}"/>
+                    </ComboBox>
+                </StackPanel>
+                <Label Name="statusReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -10 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=complete}"></Label>
+                    </Border>
+
+                    <TextBox Name="completeTB"  VerticalAlignment="Center" 
+                     PreviewTextInput="CompleteTB_OnPreviewTextInput"
+                     MaxLength="3" Width="300"/>
+                </StackPanel>
+                <Label Name="completeReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -10 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=priority}"></Label>
+                    </Border>
+
+                    <ComboBox Name="priorityCombo" 
+                          Width="300" Grid.Row="6" Grid.Column="1"
+                      SelectedIndex="0">
+                        <ComboBoxItem Content="(1) High"/>
+                        <ComboBoxItem Content="(2) Normal"/>
+                        <ComboBoxItem Content="(3) Low"/>
+                    </ComboBox>
+
+                </StackPanel>
+                <Label Name="priorityReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                Width="150"
+                Padding="0 0 10 0"
+                Margin="0 0 -10 0"
+                CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                   Content="{lex:Loc Key=start_date}"></Label>
+                    </Border>
+
+                    <DatePicker Name="startDate"  VerticalAlignment="Center" 
+                    Width="300"/>
+                </StackPanel>
+                <Label Name="sdateReq" Foreground="Red" Visibility="Collapsed"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                Width="150"
+                Padding="0 0 10 0"
+                Margin="0 0 -10 0"
+                CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                   Content="{lex:Loc Key=due_date}"></Label>
+                    </Border>
+
+                    <DatePicker Name="dueDate"  VerticalAlignment="Center" 
+                    Grid.Column="1" Grid.Row="8" Width="300"/>
+                </StackPanel>
+                <Label Name="dueDateReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                Width="150"
+                Padding="0 0 10 0"
+                Margin="0 0 -10 0"
+                CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                   Content="{lex:Loc Key=completed_date}"></Label>
+                    </Border>
+
+                    <DatePicker Name="completeDate" Width="300"  VerticalAlignment="Center" 
+                    Grid.Column="1" Grid.Row="9"/>
+                </StackPanel>
+                <Label Name="comDateReq" Foreground="Red" Visibility="Collapsed"/>
+
+            </StackPanel>
+
+
+            <Grid Grid.Column="1">
+
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="auto"></RowDefinition>
+                </Grid.RowDefinitions>
+
+
+                <ListBox Name="attchListbox" Height="400"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+             MouseDoubleClick="AttachedListBox_OnMouseDoubleClick"
+             ItemsSource="{Binding}"
+             SelectedValuePath="attach_file">
+
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel IsItemsHost="True"></WrapPanel>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                               
+                                <StackPanel >
+                                    <Image Source="/imgs/files.png" Width="50"></Image>
+                                    <Label 
+                            Width="100" Foreground="White">
+                                        <AccessText TextWrapping="Wrap"
+                                        Text="{Binding Path=attach_file_name}">
+                                        </AccessText>
+                                    </Label>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+
+                </ListBox>
+
+                <StackPanel Grid.Row="1">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="attachBtn" Click="attachBtn_Click" Width="150"
+                            Height="40"
+                 Margin="5" Content="{lex:Loc Key=add}"/>
+     
+                    </StackPanel>
+
+
+                    <StackPanel Orientation="Horizontal" Margin="0 10">
+                        <Border BorderThickness="1" BorderBrush="White" 
+                Width="150"
+                Padding="0 0 10 0"
+                Margin="0 0 -10 0"
+                CornerRadius="10 0 0 10">
+                            <Label Grid.Row="1" VerticalAlignment="Center" 
+                   Content="{lex:Loc Key=type}"></Label>
+                        </Border>
+
+                        <Border BorderBrush="White" BorderThickness="0 1 1 1" 
+                                CornerRadius="10" Padding="10">
+                            <StackPanel Orientation="Horizontal" Name="taskType"  VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Grid.Column="1" Grid.Row="10">
+                                <StackPanel>
+                                    <CheckBox Name="av_checkBox" Content="{lex:Loc Key=aviation}"/>
+                                    <CheckBox Name="transport_checkBox" Content="{lex:Loc Key=transportation}"/>
+                                </StackPanel>
+                                <StackPanel Margin="20 0 0 0">
+                                    <CheckBox Name="service_checkBox" Content="{lex:Loc Key=services}"/>
+                                    <CheckBox Name="hotel_checkBox" Content="{lex:Loc Key=hotel_cruise}"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="20 0 0 0">
+                                    <CheckBox Name="roomlist_checkBox" Content="{lex:Loc Key=room_list}"/>
+                                    <CheckBox Name="prog_checkBox" Content="{lex:Loc Key=program}"/>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                    <Label Name="typeReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+                </StackPanel>
+
+
+
+            </Grid>
+
+
+
+            <Grid MinHeight="100" Grid.Row="1"
+                  Grid.ColumnSpan="2">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="auto"></RowDefinition>
+                </Grid.RowDefinitions>
+
+                <Grid Margin="0 10">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+                    <Border BorderThickness="1" BorderBrush="White" 
+                            Width="150"
+                            Padding="0 0 10 0"
+                            Margin="0 0 -10 0"
+                            CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                               Content="{lex:Loc Key=description}"></Label>
+                    </Border>
+
+                    <TextBox  Grid.Column="1" Margin="0 0 10 0"
+                              Name="descriptionTB" Height="auto"
+                              TextWrapping="Wrap"
+                              AcceptsReturn="True"
+                              VerticalScrollBarVisibility="Auto" 
+                    />
+                </Grid>
+                <Label Name="descReq" Foreground="Red" Visibility="Collapsed" Grid.Row="1"/>
+            </Grid>
+
+        </Grid>
+
+
+        
+
+    </Grid>
+</UserControl>

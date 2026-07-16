@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="Travel_Company.pages.tasks.FileTasksControll"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.tasks"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="0 20 0 0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Border CornerRadius="20" Background="Gray" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" >
+                <ListBox Name="taskListBox" SelectionChanged="TaskListBox_OnSelectionChanged">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"></StackPanel>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+
+                    <ListBoxItem Content="{lex:Loc Key=aviation}" Height="40"></ListBoxItem>
+                    <ListBoxItem Content="{lex:Loc Key=transportation}" Height="40"></ListBoxItem>
+                    <ListBoxItem Content="{lex:Loc Key=service}" Height="40"></ListBoxItem>
+                    <ListBoxItem Content="{lex:Loc Key=hotel_cruise}" Height="40"></ListBoxItem>
+                    <ListBoxItem Content="{lex:Loc Key=room_list}" Height="40"></ListBoxItem>
+                </ListBox>
+
+                <Border BorderThickness="1" BorderBrush="White"
+                    HorizontalAlignment="Right"
+                    Style="{DynamicResource border_style}"
+                    Padding="0 0 10 0"
+                    Margin="10px"
+                    CornerRadius="20">
+                    <StackPanel Orientation="Horizontal">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                           Content="{lex:Loc Key=file_number}"></Label>
+
+                        <ComboBox x:Name="bookingCombo" SelectedIndex="0"
+                              SelectionChanged="BookingCombo_OnSelectionChanged"
+                              IsEditable="True" Width="200" Height="30"
+                              ItemsSource="{Binding}"
+                              SelectedValuePath="booking_id"
+                              DisplayMemberPath="booking_name"
+                              Grid.Row="1" Margin="10 0" Grid.Column="1" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Name="tasksGrid">
+
+        </Grid>
+
+    </Grid>
+</UserControl>

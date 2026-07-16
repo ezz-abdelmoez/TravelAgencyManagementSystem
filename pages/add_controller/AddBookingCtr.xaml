@@ -1,0 +1,188 @@
+﻿<UserControl x:Class="Travel_Company.pages.add_controller.AddBookingCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.add_controller"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>  
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="{lex:Loc Key=file_details}" FontSize="24"/>
+
+        <Border Name="saveBtn"   KeyDown="SaveBtn_OnKeyDown"
+                Style="{DynamicResource imag_border}" Height="80" Width="80"
+            MouseDown="SaveBtn_OnClick"
+            Grid.Column="4" ToolTip="{lex:Loc Key=save}" Margin="10 5" >
+            <Image Source="../../imgs/save.png"></Image>
+        </Border>
+
+        <Border x:Name="deleteBtn" Grid.Column="1" Visibility="Collapsed"
+                Height="60"
+                Style="{DynamicResource imag_border}" MouseDown="DeleteBtn_OnClick" 
+                ToolTip="Delete" Margin="10 5">
+            <Image Source="/imgs/delete.png"></Image>
+        </Border>
+
+        <StackPanel Grid.Column="3" Visibility="Collapsed">
+            
+            <Button x:Name="cancelBtn" Click="cancel_btn_click"  Content="Close" Margin="10 5"/>
+        </StackPanel>
+
+        <ListBox Name="attachedListBox"
+                 ItemsSource="{Binding}"
+                 MouseDoubleClick="AttachedListBox_OnMouseDoubleClick"
+                SelectedValuePath="attach_file"
+            Grid.RowSpan="9" Margin="5" Grid.Row="1" Grid.Column="2">
+
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>    
+                    <WrapPanel></WrapPanel>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+
+           
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Border HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Style="{DynamicResource imag_border}"
+                                MouseDown="delete_file_md"
+                                Margin="5">
+                            <Image Source="/imgs/delete.png" Height="20"/>
+                        </Border>
+                        <StackPanel >    
+                            <Image Source="/imgs/files.png" Width="50"></Image>
+                            <Label 
+                                   Width="100" Foreground="White">
+                                <AccessText TextWrapping="Wrap"
+                                            Text="{Binding Path=attach_file_name}">
+                                </AccessText>
+                            </Label>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            
+        </ListBox>
+        <StackPanel Grid.Row="10" Orientation="Horizontal"
+                HorizontalAlignment="Center" Grid.Column="22">
+            <Button Content="{lex:Loc Key=pick_files}" 
+                    Click="pick_files_btn_click"
+                Width="120"
+                Margin="5"/>
+            <Button Content="{lex:Loc Key=clear}"
+                    Click="clear_all_files_btn_click"
+                Style="{DynamicResource dangerBtn}"
+                Width="60"
+                Margin="5"/>
+        </StackPanel>
+
+
+
+        <Label Content="{lex:Loc Key=agency_name}" 
+                VerticalAlignment="Center" Grid.Row="2"/>
+        <ComboBox Name="fileCombo" Grid.Row="2" 
+              ItemsSource="{Binding}"
+              SelectedValuePath="file_id"
+              DisplayMemberPath="file_name"
+              Grid.Column="1" Height="30" 
+              Margin="10 0"/>
+
+        <Label Content="{lex:Loc Key=file_status}" 
+               Style="{DynamicResource requiredLabel}"
+               Grid.Row="3" VerticalAlignment="Center"/>
+        <ComboBox Name="statusCombo" Grid.Row="3" 
+              Grid.Column="1" 
+              Margin="10 0">
+            <ComboBoxItem Content="{lex:Loc Key=open}"></ComboBoxItem>
+            <ComboBoxItem Content="{lex:Loc Key=hold}"></ComboBoxItem>
+        </ComboBox>
+
+        <Label Content="{lex:Loc Key=file_name}" 
+               Style="{DynamicResource requiredLabel}"
+               Grid.Row="4" VerticalAlignment="Center"/>
+        <TextBox Name="nameTB" Grid.Row="4" Grid.Column="1" 
+              Margin="10 0"/>
+
+        <Label Content="{lex:Loc Key=agent_name}" 
+               Style="{DynamicResource requiredLabel}"
+               Grid.Row="5" VerticalAlignment="Center"/>
+        <TextBox Name="agent_name" Grid.Row="5" Grid.Column="1" 
+                 Margin="10 0"/>
+
+
+        <Label Content="{lex:Loc Key=total_paxs}" 
+               Style="{DynamicResource requiredLabel}"
+               Grid.Row="6" VerticalAlignment="Center"/>
+        <TextBox Name="tot_pass_tb" Grid.Row="6" Grid.Column="1" 
+                 PreviewTextInput="Tot_pass_tb_OnPreviewTextInput"
+                 Margin="10 0"/>
+
+        <Label Content="{lex:Loc Key=from_date}"
+               Style="{DynamicResource requiredLabel}"
+               Grid.Row="7" VerticalAlignment="Center"/>
+        <DatePicker Name="fromDate" Grid.Row="7" Grid.Column="1" 
+                Height="30" Margin="10 0"/>
+
+        <Label Content="{lex:Loc Key=to_date}" 
+               Style="{DynamicResource requiredLabel}"
+               Grid.Row="8" VerticalAlignment="Center"/>
+        <DatePicker x:Name="toDate" Grid.Row="8" 
+                Grid.Column="1" Height="30" Margin="10 0"/>
+
+
+        <Button x:Name="mapBtn" Visibility="Hidden" Grid.Row="9" Grid.Column="2" Margin="10 5" Content="Click to Map"/>
+
+
+        <!-- notes -->
+        <Label Content="{lex:Loc Key=notes}" Grid.Column="0" Grid.Row="11" VerticalAlignment="Center"/>
+        <TextBox
+        x:Name="noteTB" Grid.Column="1"
+        Height="auto"
+        TextWrapping="Wrap"
+        AcceptsReturn="True"
+        Margin="5"
+        Grid.RowSpan="3"
+        VerticalScrollBarVisibility="Auto"
+        Grid.Row="11" 
+    />
+
+
+        <!-- right top bussiness phone-->
+
+
+
+
+
+    </Grid>
+    
+</UserControl>

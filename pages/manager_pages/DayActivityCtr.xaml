@@ -1,0 +1,208 @@
+﻿<UserControl x:Class="Travel_Company.pages.manager_pages.DayActivityCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Travel_Company.pages.manager_pages"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d"
+             d:DesignHeight="400" d:DesignWidth="800">
+    <Border Style="{DynamicResource border_style}" Margin="10">
+        <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="{lex:Loc Key=activities}" 
+               FontSize="24" FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Grid.ColumnSpan="2" SnapsToDevicePixels="True"></Label>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="10 0 0 0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left">
+                <StackPanel Margin="0 0 20 0">
+                    <Label Content="{lex:Loc Key=program_name}"/>
+                    <ComboBox Name="progCombo" Width="150" 
+                              SelectionChanged="ProgCombo_OnSelectionChanged"
+                              ItemsSource="{Binding}"
+                              DisplayMemberPath="prog_name"
+                              SelectedValuePath="prog_id"
+                              Height="25" IsEditable="False" HorizontalAlignment="Left"/>
+                </StackPanel>
+                <!-- <StackPanel> -->
+                <!--     <Label Content="{lex:Loc Key=day_name}"/> -->
+                <!--     <ComboBox Name="daysCombo" Width="150"  -->
+                <!--               SelectionChanged="DaysCombo_OnSelectionChanged" -->
+                <!--               ItemsSource="{Binding}" -->
+                <!--               DisplayMemberPath="day_name" -->
+                <!--               SelectedValuePath="day_id" -->
+                <!--               Height="25" IsEditable="False" HorizontalAlignment="Left"/> -->
+                <!-- </StackPanel> -->
+                
+            </StackPanel>
+
+
+            
+            <StackPanel Orientation="Horizontal" Grid.Column="2">
+
+                <Border Name="newDayBtn" Height="80"
+                        MouseDown="NewActivityBtn_OnClick"
+                        Style="{DynamicResource imag_border}"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Right"
+                         Margin="10 5"
+                        ToolTip="{lex:Loc Key=new}">
+                    <Image Source="../../imgs/new-icon.png"></Image>
+                </Border>
+
+                <Border Name="hideActivityBtn" Height="60"
+                        MouseDown="hide_activity_page_border_md"
+                        Style="{DynamicResource imag_border}"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Right"
+                        Margin="10 5"
+                        ToolTip="{lex:Loc Key=new}">
+                    <Image Source="../../imgs/delete_icon.png"></Image>
+                </Border>
+
+            </StackPanel>
+            
+        </Grid>
+
+
+        <ListView Grid.Row="1" Name="activityListView" 
+                  ItemsSource="{Binding}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{lex:Loc Key=activity_name}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding activity_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=description}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding activity_description}"
+                                       IsEnabled="True"
+                                       AcceptsReturn="True" TextWrapping="Wrap"
+                                       MaxWidth="300" 
+                                       Height="auto"
+                                       MaxHeight="60" VerticalScrollBarVisibility="Auto"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=from_date}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding activity_start_time}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=to_date}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding activity_end_time}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=cost}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding activity_buy_price}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=sale_price}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding activity_sale_price}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=created_by}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding user_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=notes}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding activity_notes}"
+                                         IsEnabled="True"
+                                         AcceptsReturn="True" TextWrapping="Wrap"
+                                         MaxWidth="300" 
+                                         Height="auto"
+                                         MaxHeight="60" VerticalScrollBarVisibility="Auto"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=actions}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border
+                                        Height="30" ToolTip="Edit" 
+                                        MouseDown="edit_activity_click" 
+                                        Style="{DynamicResource imag_border}"
+                                        Margin="10 0">
+                                        <Image Source="../../imgs/edit.png"></Image>
+                                    </Border>
+                                    <Border
+                                        Height="30" ToolTip="delete" 
+                                        MouseDown="delete_activity_click" 
+                                        Style="{DynamicResource imag_border}"
+                                        Margin="10 0">
+                                        <Image Source="../../imgs/delete.png"></Image>
+                                    </Border>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="2">
+            <StackPanel Orientation="Horizontal" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=total}"/>
+                <TextBox Name="totalTB" Width="60"
+                         Height="25" IsEnabled="False" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=cost}"/>
+                <TextBox Name="totCost" Width="60"
+                         Height="25" IsEnabled="False" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=sale}"/>
+                <TextBox Name="totSale" Width="60"
+                         Height="25" IsEnabled="False" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+        </StackPanel>
+
+    </Grid>
+    </Border>
+    
+</UserControl>

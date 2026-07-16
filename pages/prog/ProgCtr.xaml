@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="Travel_Company.pages.prog.ProgCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.prog"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
+        <ListBox 
+            HorizontalAlignment="Left"
+            Name="bookingsCtrsListBox"
+            SelectionChanged="bookingsCtrsListBox_SelectionChanged"
+        >
+
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal"
+                                CanHorizontallyScroll="True"/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+
+
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <Image Height="30" Source="../../imgs/service3d.png"/>
+                <Label Content="{lex:Loc Key=program}" Foreground="White" FontWeight="Bold"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <Image Height="30" Source="../../imgs/files.png"/>
+                <Label Content="{lex:Loc Key=programes}" Foreground="White" FontWeight="Bold"/>
+            </StackPanel>
+
+
+
+        </ListBox>
+
+        <Grid x:Name="mainBookContainer" Grid.Row="1">
+            
+        </Grid>
+
+    </Grid>
+</UserControl>

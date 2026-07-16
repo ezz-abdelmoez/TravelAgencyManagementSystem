@@ -1,0 +1,114 @@
+﻿<Window x:Class="Travel_Company.pages.LoginPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lex="http://wpflocalizeextension.codeplex.com"
+        lex:LocalizeDictionary.DesignCulture="en-US"
+        lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+        lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+        xmlns:local="clr-namespace:Travel_Company.pages"
+        mc:Ignorable="d"
+        Title="LoginPage"
+        WindowStartupLocation="CenterScreen"
+        Height="600" Width="400"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Padding="10"
+        SnapsToDevicePixels="True"
+        Margin="10"
+        KeyDown="LoginPage_OnKeyDown"
+        
+>
+    <!--<Window.Background>
+        <ImageBrush ImageSource="../imgs/login_background.jpg"/>
+    </Window.Background>-->
+
+    <!--<Window.Resources>
+        <Style TargetType="Border">
+            <Setter Property="CornerRadius" Value="20"></Setter>
+        </Style>
+    </Window.Resources>-->
+
+    <Border Margin="10" SnapsToDevicePixels="True">
+
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="10" ShadowDepth="10" Color="Gray"/>
+        </Border.Effect>
+        <Border.Background>
+            <ImageBrush ImageSource="../imgs/login_background.jpg" Stretch="UniformToFill">
+                <ImageBrush.RelativeTransform>
+                    <TransformGroup>
+                        <ScaleTransform CenterY="0.5" CenterX="0.5"/>
+                        <SkewTransform AngleX="20" CenterY="0.5" CenterX="0.5"/>
+                        <RotateTransform CenterY="0.5" CenterX="0.5"/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </ImageBrush.RelativeTransform>
+            </ImageBrush>
+        </Border.Background>
+
+
+        <Border SnapsToDevicePixels="True" Padding="10" CornerRadius="20" HorizontalAlignment="Center"
+                
+                VerticalAlignment="Center" 
+                Background="{DynamicResource pageBackground}">
+            <StackPanel
+                SnapsToDevicePixels="True"
+                MinWidth="300"
+                Orientation="Vertical"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+            >
+
+                <Image SnapsToDevicePixels="True" Height="120" Source="../../imgs/co_log-100.jpg"/>
+
+                <ComboBox SnapsToDevicePixels="True" Text="Language" Margin="0 0 0 30" 
+                          Height="30"
+                           Name="langCombo" 
+                          SelectionChanged="langCombo_SelectionChanged">
+                    <ComboBoxItem>English</ComboBoxItem>
+                    <ComboBoxItem>العربية</ComboBoxItem>
+                </ComboBox>
+
+                <StackPanel   Orientation="Vertical" Margin="0 0 0 10" SnapsToDevicePixels="True">
+                    <Label Content="{lex:Loc Key=user_name}"/>
+                    <TextBox Width="auto" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" 
+                             Height="30" Name="userNameTB"/>
+                </StackPanel>
+                <StackPanel SnapsToDevicePixels="True" Orientation="Vertical" Margin="0 0 0 10" >
+                    <Label Content="{lex:Loc Key=depart_name}"/>
+                    <ComboBox Width="auto" Name="departName" Height="30" SelectedIndex="0">
+                        <ComboBoxItem Content="{lex:Loc Key=manager}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=aviation}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=transport}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=services}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=hotel_cruise}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=roomlist}"/>
+                        <ComboBoxItem Content="{lex:Loc Key=bookings}"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel SnapsToDevicePixels="True" Orientation="Vertical" Margin="0 0 0 10">
+                    <Label Content="{lex:Loc Key=password}"/>
+                    <PasswordBox Width="auto" HorizontalContentAlignment="Center" Height="30" VerticalContentAlignment="Center" Name="passwordTB"/>
+                </StackPanel>
+
+                <Button SnapsToDevicePixels="True" Width="150" Height="40" Content="{lex:Loc Key=login}" 
+                        Name="loginBtn" Click="loginBtn_Click" FontSize="20" 
+                        FontWeight="Bold"/>
+
+                <Button SnapsToDevicePixels="True" Width="120" Style="{DynamicResource dangerBtn}" 
+                        Content="{lex:Loc Key=cancel}" 
+                        Margin="0 10"
+                        Name="cancelBtn" Click="CancelBtn_OnClick"/>
+
+            </StackPanel>
+        </Border>
+
+    </Border>
+
+
+
+</Window>

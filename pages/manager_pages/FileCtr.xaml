@@ -1,0 +1,144 @@
+﻿<UserControl x:Class="Travel_Company.pages.manager_pages.FileCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.manager_pages"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Orientation="Horizontal" Margin="0 0 300 0">
+
+            <StackPanel Orientation="Vertical" Grid.Column="1" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=program_name}"/>
+                <ComboBox Name="progCombo" Width="200"
+                          ItemsSource="{Binding}"
+                          SelectionChanged="ProgCombo_OnSelectionChanged"
+                          SelectedValuePath="prog_id"
+                          DisplayMemberPath="prog_name"
+                           IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Grid.Column="1" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=agency_name}"/>
+                <ComboBox Name="fileCombo"  Width="200" 
+                          ItemsSource="{Binding}"
+                          SelectionChanged="ProgCombo_OnSelectionChanged"
+                          SelectedValuePath="file_id"
+                          DisplayMemberPath="file_name"
+                           IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Grid.Column="3" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=file_status}"/>
+                <ComboBox Name="openclose_combo" Width="100" IsEditable="True" 
+                          SelectedIndex="0"
+                          SelectionChanged="ProgCombo_OnSelectionChanged"
+                          HorizontalAlignment="Left">
+                    <ComboBoxItem Content="{lex:Loc Key=open}"/>
+                    <ComboBoxItem Content="{lex:Loc Key=close}"/>
+                    <ComboBoxItem Content="{lex:Loc Key=all}"/>
+                    
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=file_name}"/>
+                <ComboBox Name="bookingCombo" Width="200" 
+                          ItemsSource="{Binding}"
+                          SelectionChanged="BookingCombo_OnSelectionChanged"
+                          SelectedValuePath="booking_id"
+                          DisplayMemberPath="booking_name" IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <!--<StackPanel Orientation="Vertical" Margin="50 0 0 0" Grid.Column="1">
+                <Label Content="{lex:Loc Key=agent_name}"/>
+                <TextBox Name="agentNameTB" Width="auto" Height="25"/>
+            </StackPanel>
+                
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0" Grid.Column="2">
+                <Label Content="{lex:Loc Key=status}"/>
+                <TextBox x:Name="statusTB" Width="auto" Height="25"/>
+            </StackPanel>
+                
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0" Grid.Column="3">
+                <Label Content="{lex:Loc Key=total_pay}"/>
+                <TextBox Name="totalPayTB" Width="auto" Height="25"/>
+            </StackPanel>-->
+
+        </WrapPanel>
+
+
+        <StackPanel HorizontalAlignment="Right" 
+                    VerticalAlignment="Center" Orientation="Horizontal">
+
+            <Border x:Name="resetBorder" MouseDown="refresh_md"
+                    Margin="10 5" 
+                    Height="80" Style="{DynamicResource imag_border}"
+                    ToolTip="{lex:Loc Key=new}">
+                <Image Source="../../imgs/refresh-button.png" ></Image>
+            </Border>
+
+            <Button Content="{lex:Loc Key=view}" Width="120" 
+                    Height="50"
+                    Click="view_file_details_click"
+            />
+
+            <Border Style="{DynamicResource imag_border}" Name="printBorder"
+                    ToolTip="{lex:Loc Key=print}"
+                    MouseDown="print_arrival_report_md" Margin="5"
+                    Height="80">
+                <Image Source="../../imgs/printer.png"></Image>
+            </Border>
+
+        </StackPanel>
+
+        <Grid Margin="10" Row="1" Name="mainGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        
+        <ListBox Name="actvListbox" Grid.Row="1" Height="50"
+                 SelectionChanged="ActvListbox_OnSelectionChanged">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal"></StackPanel>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+
+            <ListBoxItem Content="{lex:Loc Key=program}"></ListBoxItem>
+            <ListBoxItem Content="{lex:Loc Key=aviation}"></ListBoxItem>
+            <ListBoxItem Content="{lex:Loc Key=transport}"></ListBoxItem>
+            <ListBoxItem Content="{lex:Loc Key=services}"></ListBoxItem>
+            <ListBoxItem Content="{lex:Loc Key=hotel_cruise}"></ListBoxItem>
+            <ListBoxItem Content="{lex:Loc Key=roomlist}"></ListBoxItem>
+            <ListBoxItem Content="{lex:Loc Key=tasks}"></ListBoxItem>
+
+        </ListBox>
+
+        <Grid Grid.Row="1" Name="displayGrid" Grid.RowSpan="2">
+
+        </Grid>
+
+            
+    </Grid>
+    </Grid>
+    
+</UserControl>

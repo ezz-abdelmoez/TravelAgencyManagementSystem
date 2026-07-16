@@ -1,0 +1,160 @@
+﻿<UserControl x:Class="Travel_Company.pages.accountings.SafeAccountingCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.accountings"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Orientation="Horizontal" Grid.ColumnSpan="2"
+                   Name="wrapFilterPanel"
+                   Margin="0 0 100 0">
+            <StackPanel Name="progCon">
+                <Label Content="{lex:Loc Key=program_name}"/>
+                <ComboBox Name="progCombo" Height="30" Margin=" 5"
+                          IsEditable="True"
+                          TextBoxBase.TextChanged="ProgCombo_OnSelectionChanged"
+                      ItemsSource="{Binding}"
+                      DisplayMemberPath="prog_name"
+                      SelectedValuePath="prog_id"
+                      />
+            </StackPanel>
+            <StackPanel Name="fileCon">
+                <Label Content="{lex:Loc Key=agency_name}"/>
+                <ComboBox Name="fileCombo" Height="30" Margin="10 5"
+                          TextBoxBase.TextChanged="ProgCombo_OnSelectionChanged"
+                          IsEditable="True"
+                      ItemsSource="{Binding}"
+                      DisplayMemberPath="file_name"
+                      SelectedValuePath="file_id"
+                      />
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=file_status}" />
+                <ComboBox Name="book_stat_combo" Width="60" Height="30" IsEditable="True" 
+                          TextBoxBase.TextChanged="ProgCombo_OnSelectionChanged"
+                          HorizontalAlignment="Left">
+                    <ComboBoxItem Content="{lex:Loc Key=open}"/>
+                    <ComboBoxItem Content="{lex:Loc Key=close}"/>
+                    <ComboBoxItem Content="{lex:Loc Key=hold}"/>
+                    <ComboBoxItem Content="{lex:Loc Key=all}"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Name="bookCon">
+                <Label Content="{lex:Loc Key=file_number}"/>
+                <ComboBox Name="bookCombo" Height="30" Margin=" 5"
+                          IsEditable="True"
+                          TextBoxBase.TextChanged="BookCombo_OnSelectionChanged"
+                          ItemsSource="{Binding}"
+                          DisplayMemberPath="booking_name"
+                          SelectedValuePath="booking_id"
+                />
+            </StackPanel>
+            
+        </WrapPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Column="2" 
+                    HorizontalAlignment="Right">
+            <Border x:Name="resetBorder" MouseDown="refreshRoomList_Click"
+                    Margin="10 5" 
+                    Height="80" Style="{DynamicResource imag_border}"
+                    ToolTip="{lex:Loc Key=new}">
+                <Image Source="../../imgs/refresh-button.png" ></Image>
+            </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" HorizontalAlignment="Left" Margin="10">
+            <Label Content="{lex:Loc Key=safe_balance}"></Label>
+            <TextBox Name="safeBalanceTB" Width="100"></TextBox>
+        </StackPanel>
+
+
+        <ListView Grid.Row="2" Grid.Column="1" Name="transactionListView"
+                  MouseDoubleClick="TransactionListView_OnMouseDoubleClick"
+                  ItemsSource="{Binding}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Width="60" Header="{lex:Loc Key=no}"
+                                    DisplayMemberBinding="{Binding RelativeSource=
+                                 {RelativeSource FindAncestor, AncestorType={x:Type ListViewItem}}, 
+                                  Converter={StaticResource IndexConverter}}" />
+                    <GridViewColumn Header="{lex:Loc Key=program_name}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=prog_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=agency_name}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=file_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=file_number}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=booking_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=file_status}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=booking_status, 
+                                    Converter={StaticResource isPaidConverter}, 
+                                    ConverterParameter=5}" 
+                                       Background="{Binding Path=booking_status, 
+                                Converter={StaticResource isPaidConverter}, 
+                                    ConverterParameter=4}" Foreground="White" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=total_amount}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label  Content="{Binding Path=tot_amount}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="3"
+                    Grid.Column="1"
+                    Margin="5">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="{lex:Loc Key=total}"></Label>
+                <TextBox Name="tot"  Width="100"></TextBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <Label Content="{lex:Loc Key=total_amount}"></Label>
+                <TextBox Name="totAmount"  Width="100"></TextBox>
+            </StackPanel>
+
+           
+            
+        </StackPanel>
+            
+    </Grid>
+</UserControl>

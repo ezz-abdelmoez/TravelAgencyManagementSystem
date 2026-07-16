@@ -1,0 +1,108 @@
+﻿<UserControl x:Class="Travel_Company.pages.user.AddUserCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.user"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="800">
+
+    <Grid Margin="10" Name="taskGrid" HorizontalAlignment="Center">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal">
+            <Border Grid.Column="3" Name="deleteBtn"  ToolTip="{lex:Loc Key=delete}"
+                    Visibility="Collapsed"
+                    Style="{DynamicResource imag_border}"
+                    Margin="5 0 20 0"
+                    MouseDown="DeleteBtn_OnClick">
+                <Image Height="50" Source="../../imgs/delete.png"></Image>
+            </Border>
+
+            <Border Grid.Column="2" Name="saveBtn"  
+                    Margin="10" ToolTip="{lex:Loc Key=save}"
+                    Style="{DynamicResource imag_border}"
+                    MouseDown="save_btn_click">
+                <Image Height="60" Source="../../imgs/save.png"></Image>
+            </Border>
+            
+        </StackPanel>
+    
+        
+
+       
+
+        <Label Content="{lex:Loc Key=user_details}" 
+               Grid.ColumnSpan="2" VerticalAlignment="Center" FontSize="24" />
+
+
+        
+
+        <Label Content="{lex:Loc Key=user_name}" VerticalAlignment="Center" Grid.Row="1" />
+        <TextBox Name="userName"  VerticalAlignment="Center" 
+                 Height="25" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="2"/>
+
+        <Label Content="{lex:Loc Key=type}" VerticalAlignment="Center" Grid.Row="2"/>
+        <ComboBox Name="typeCombo"  VerticalAlignment="Center" Grid.ColumnSpan="2"
+                 Height="25" Grid.Column="1" Grid.Row="2" SelectedIndex="0">
+            <ComboBoxItem Content="user"></ComboBoxItem>
+            <ComboBoxItem Content="admin"></ComboBoxItem>
+        </ComboBox>
+
+        <Label Content="{lex:Loc Key=password}" VerticalAlignment="Center" Grid.Row="3"/>
+        <PasswordBox Name="userPassword"  VerticalAlignment="Center"  Grid.ColumnSpan="2"
+                 Height="25" Grid.Column="1" Grid.Row="3"/>
+
+        
+
+
+
+
+        <Label Content="{lex:Loc Key=permissions}" VerticalAlignment="Center" Grid.Row="4"/>
+        <StackPanel Orientation="Horizontal"  VerticalAlignment="Center" Name="permissionStack"
+                    Grid.ColumnSpan="2"
+                    HorizontalAlignment="Center" 
+                    Grid.Column="1" Grid.Row="4">
+            <Viewbox>
+                <StackPanel>
+                    <CheckBox Name="mg_checkBox" Content="{lex:Loc Key=manager}"/>
+                    <CheckBox Name="booking_checkBox" Content="{lex:Loc Key=booking}"/>
+                </StackPanel>
+            </Viewbox>
+            
+            <Viewbox>
+                <StackPanel>
+                    <CheckBox Name="av_checkBox" Content="{lex:Loc Key=aviation}"/>
+                    <CheckBox Name="transport_checkBox" Content="{lex:Loc Key=transportation}"/>
+                </StackPanel>
+            </Viewbox>
+            <Viewbox>
+                <StackPanel Margin="20 0 0 0">
+                    <CheckBox Name="service_checkBox" Content="{lex:Loc Key=services}"/>
+                    <CheckBox Name="hotel_checkBox" Content="{lex:Loc Key=hotel_cruise}"/>
+                </StackPanel>
+            </Viewbox>
+            
+            <Viewbox Height="20">
+                <CheckBox Name="roomlist_checkBox" Content="{lex:Loc Key=room_list}"/>
+            </Viewbox>
+            
+        </StackPanel>
+        
+
+
+    </Grid>
+</UserControl>

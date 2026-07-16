@@ -1,0 +1,297 @@
+﻿<UserControl x:Class="Travel_Company.pages.manager_pages.ProgramsDetails"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.manager_pages"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <Grid
+            >
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <Border ToolTip="{lex:Loc Key=new}"
+                    Name="newProgBtn"
+                    Margin="5" Height="60" Width="100"
+                    MouseDown="new_prog_btn_click">
+                <Image Source="/imgs/new.png"></Image>
+            </Border>
+
+            <ListBox 
+                Grid.Row="1"
+                Name="progsListBox"
+                MouseDoubleClick="ProgsListBox_OnMouseDoubleClick"
+                Width="300"
+                SelectionChanged="ProgsListBox_OnSelectionChanged"
+                ItemsSource="{Binding}"
+                SelectedValuePath="prog_id"
+            >
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch"
+                                    Margin="5">
+                            <Image Source="../../imgs/service3d.png" Width="50"></Image>
+                            <Label Content="{Binding Path=prog_name}" 
+                                       Foreground="White"></Label>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+
+            </ListBox>
+        </Grid>
+        
+
+        <Grid Grid.Column="1" Name="progsContainerGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="auto"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <ListBox 
+                    Name="daysListBox"
+                    MinHeight="30"
+                    SelectionChanged="DaysListBox_OnSelectionChanged"
+                    MouseDoubleClick="DaysListBox_OnMouseDoubleClick"
+                    ItemsSource="{Binding}"
+                    SelectedValuePath="day_id"
+                >
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" CanHorizontallyScroll="True"></StackPanel>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch"
+                                        Margin="5">
+                                <Image Source="../../imgs/service3d.png" Width="50"></Image>
+                                <Label Content="{Binding Path=day_name}" Foreground="White"></Label>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+
+                </ListBox>
+
+                <Border Grid.Column="1" Width="50" 
+                        ToolTip="{lex:Loc Key=new}" Margin="5" 
+                        Height="50"
+                        MouseDown="add_new_day_btn_click">
+                    <Image Source="/imgs/new-icon.png"></Image>
+                </Border>
+            </Grid>
+            
+
+            <Grid Row="1" Name="dayContainerGrid">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                </Grid.RowDefinitions>
+
+                <Grid >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+                    <ListBox 
+                    Name="activityListBox"
+                    Grid.Row="1"
+                    MinHeight="30"
+                    SelectionChanged="ActivityListBox_OnSelectionChanged"
+                    MouseDoubleClick="ActivityListBox_OnMouseDoubleClick"
+                    ItemsSource="{Binding}"
+                    SelectedValuePath="activity_id"
+                >
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" CanHorizontallyScroll="True"></StackPanel>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch"
+                                        Margin="5">
+                                    <Image Source="../../imgs/service3d.png" 
+                                           Width="50"></Image>
+                                    <Label Content="{Binding Path=activity_name}" Foreground="White"></Label>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                    <Border Grid.Column="1" Width="50" Height="50"
+                        ToolTip="{lex:Loc Key=new}" 
+                        MouseDown="new_activity_click"
+                        Margin="5">
+                        <Image Source="/imgs/new-icon.png"></Image>
+                    </Border>
+
+                </Grid>
+
+
+                <Grid Grid.Row="1" Name="activityContainerGrid">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="2*"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+                    
+
+                    <Image 
+                            Name="activityImg"
+                            Grid.ColumnSpan="2" Grid.RowSpan="2"
+                            Source="../../imgs/program.png"
+                            VerticalAlignment="Stretch"
+                               HorizontalAlignment="Stretch" Stretch="Uniform"></Image>
+
+                    <Image 
+                        Name="activityTextImg"
+                        Grid.ColumnSpan="2" 
+                        Source="../../imgs/program.png"
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch" Stretch="Uniform"></Image>
+
+                    <Border Margin="10"
+                        Grid.Row="1"
+                        Opacity=".9"
+                        Style="{DynamicResource border_style}">
+
+                        <StackPanel >
+
+                            <StackPanel Margin="10">
+                                <Label Content="{lex:Loc Key=day_name}"></Label>
+                                <TextBox Name="activityNameTB" IsEnabled="True" Background="White" Foreground="Black"
+                                         Text=""
+                                ></TextBox>
+                            </StackPanel>
+
+                            <StackPanel Margin="10">
+                                <Label Content="{lex:Loc Key=day_description}"></Label>
+                                <TextBox Name="activityDescTB" IsEnabled="True" Background="White" 
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         Height="100"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Foreground="Black"
+                                         Text=""
+                                ></TextBox>
+                            </StackPanel>
+
+                            <StackPanel Margin="10">
+                                <Label Content="{lex:Loc day_notes}"></Label>
+                                <TextBox Name="activityNotesTB" IsEnabled="True" Background="White" 
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         Height="100"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Foreground="Black"
+                                         Text=""
+                                ></TextBox>
+                            </StackPanel>
+
+                        </StackPanel>
+                    </Border>
+                    
+
+
+                    <!-- right -->
+                    <Border Opacity=".9" Margin="10"
+                            Grid.Column="1" VerticalAlignment="Center"
+                            Grid.Row="1" Grid.RowSpan="2"
+                            Style="{DynamicResource border_style}">
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                    Grid.Row="0" Grid.RowSpan="2"
+                        >
+                            <StackPanel Margin="0 20">
+                                <Label Content="{lex:Loc Key=start_time}"></Label>
+
+                                <xctk:TimePicker IsEnabled="True" Name="startTime"
+                                                 Margin="10"></xctk:TimePicker>
+                            </StackPanel>
+
+                            <StackPanel>
+                                <Label Content="{lex:Loc Key=end_time}"></Label>
+
+                                <xctk:TimePicker IsEnabled="True" Name="endTime"
+                                                 Margin="10"></xctk:TimePicker>
+                            </StackPanel>
+
+                            <StackPanel>
+                                <Label Content="{lex:Loc Key=cost}"></Label>
+
+                                <TextBox IsEnabled="True" Name="costTB"
+                                         Margin="10"></TextBox>
+                            </StackPanel>
+
+                            <StackPanel>
+                                <Label Content="{lex:Loc Key=sale_price}"></Label>
+
+                                <TextBox IsEnabled="True" Name="salePriceTB"
+                                         Margin="10"></TextBox>
+                            </StackPanel>
+                        
+                        </StackPanel>
+                    </Border>
+                    
+
+                </Grid>
+
+            </Grid>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" IsEnabled="False" Margin="10">
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="{lex:Loc Key=cost}"></Label>
+                    <TextBox Name="totCost"  Width="100"></TextBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="{lex:Loc Key=sale}"></Label>
+                    <TextBox Name="totSale"  Width="100"></TextBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="{lex:Loc Key=days}"></Label>
+                    <TextBox Name="totDay"  Width="100"></TextBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <Label Content="{lex:Loc Key=activity}"></Label>
+                    <TextBox Name="totActivity"  Width="100"></TextBox>
+                </StackPanel>
+            </StackPanel>
+
+        </Grid>
+    </Grid>
+</UserControl>

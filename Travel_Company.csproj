@@ -1,0 +1,1195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props" Condition="Exists('packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BFE4ECD2-95C7-44C5-A5E6-41EC4DD22A4B}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Travel_Company</RootNamespace>
+    <AssemblyName>Travel_Company</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>co_log.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Design, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Data.AdoDotNetInterop, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="DotNetProjects.DataVisualization.Toolkit, Version=6.1.94.0, Culture=neutral, PublicKeyToken=79778c5f2eed289b, processorArchitecture=MSIL">
+      <HintPath>packages\DotNetProjects.WpfToolkit.DataVisualization.6.1.94\lib\net40\DotNetProjects.DataVisualization.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Report.Viewer.10.0.0.0\lib\net\Microsoft.ReportViewer.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.ReportViewer.WinForms.10.0.40219.1\lib\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Xaml.Behaviors, Version=1.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Xaml.Behaviors.Wpf.1.1.39\lib\net45\Microsoft.Xaml.Behaviors.dll</HintPath>
+    </Reference>
+    <Reference Include="ReachFramework" />
+    <Reference Include="sapbusinessobjects.wpf.viewer, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="SAPBusinessObjects.WPF.ViewerShared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="System">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Printing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Windows.Forms.DataVisualization.Design" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="WPFLocalizeExtension, Version=3.10.0.0, Culture=neutral, PublicKeyToken=c726e0262981a1eb, processorArchitecture=MSIL">
+      <HintPath>packages\WPFLocalizeExtension.3.10.0\lib\net452\WPFLocalizeExtension.dll</HintPath>
+    </Reference>
+    <Reference Include="XAMLMarkupExtensions, Version=2.1.3.0, Culture=neutral, PublicKeyToken=c726e0262981a1eb, processorArchitecture=MSIL">
+      <HintPath>packages\XAMLMarkupExtensions.2.1.3\lib\net40\XAMLMarkupExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.4.5.0\lib\net40\Xceed.Wpf.AvalonDock.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.Aero, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.4.5.0\lib\net40\Xceed.Wpf.AvalonDock.Themes.Aero.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.Metro, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.4.5.0\lib\net40\Xceed.Wpf.AvalonDock.Themes.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.VS2010, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.4.5.0\lib\net40\Xceed.Wpf.AvalonDock.Themes.VS2010.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.Toolkit, Version=4.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.4.5.0\lib\net40\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="classses\AccountingQueries.cs" />
+    <Compile Include="classses\CheckPaidConverter.cs" />
+    <Compile Include="classses\DBFilter.cs" />
+    <Compile Include="classses\FinishQueries.cs" />
+    <Compile Include="classses\IndexConverter.cs" />
+    <Compile Include="classses\IsPayCash.cs" />
+    <Compile Include="classses\MultiCheckPaid.cs" />
+    <Compile Include="classses\MyHelper.cs" />
+    <Compile Include="classses\MyInputValidation.cs" />
+    <Compile Include="classses\SerialNum.cs" />
+    <Compile Include="cust_ctr\HintedTextBox.xaml.cs">
+      <DependentUpon>HintedTextBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cust_ctr\RequiredHintLabel.xaml.cs">
+      <DependentUpon>RequiredHintLabel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cust_ctr\RightHintTextBox.xaml.cs">
+      <DependentUpon>RightHintTextBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cust_ctr\TopDatePicker.xaml.cs">
+      <DependentUpon>TopDatePicker.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cust_ctr\TopHitTextBox.xaml.cs">
+      <DependentUpon>TopHitTextBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="cust_report\BookReportCtr.xaml.cs">
+      <DependentUpon>BookReportCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="data_sets\ActiveTaskDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ActiveTaskDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="data_sets\ArrivalDataSet.cs">
+      <DependentUpon>ArrivalDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="data_sets\ArrivalDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ArrivalDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSet1.cs">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="data_sets\BookingsDS.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookingsDS.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="data_sets\ServiceDS.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ServiceDS.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="data_sets\TransportDS.cs">
+      <DependentUpon>TransportDS.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="data_sets\TransportDS.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TransportDS.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FileWindow.xaml.cs">
+      <DependentUpon>FileWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\BookingAccounting.xaml.cs">
+      <DependentUpon>BookingAccounting.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\AllAccountsCtr.xaml.cs">
+      <DependentUpon>AllAccountsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\AvAcountingsCtr.xaml.cs">
+      <DependentUpon>AvAcountingsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\HotelAccountCtr.xaml.cs">
+      <DependentUpon>HotelAccountCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\PricesAccountingCtr.xaml.cs">
+      <DependentUpon>PricesAccountingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\ProgramAccountingCtr.xaml.cs">
+      <DependentUpon>ProgramAccountingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\RoomlistAccountCtr.xaml.cs">
+      <DependentUpon>RoomlistAccountCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\AllTransacAccount.xaml.cs">
+      <DependentUpon>AllTransacAccount.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\SafeAccountingCtr.xaml.cs">
+      <DependentUpon>SafeAccountingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\SafeCtr.xaml.cs">
+      <DependentUpon>SafeCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\SafeHistory.xaml.cs">
+      <DependentUpon>SafeHistory.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\ServiceAccountingCtr.xaml.cs">
+      <DependentUpon>ServiceAccountingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\TransacCtr.xaml.cs">
+      <DependentUpon>TransacCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\accountings\TransportAccountingCtr.xaml.cs">
+      <DependentUpon>TransportAccountingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\add_controller\AddActivityCtr.xaml.cs">
+      <DependentUpon>AddActivityCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\add_controller\AddBookingCtr.xaml.cs">
+      <DependentUpon>AddBookingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\add_controller\AddClientCtr.xaml.cs">
+      <DependentUpon>AddClientCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\add_controller\AddDayCtr.xaml.cs">
+      <DependentUpon>AddDayCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\add_controller\AddFileCtr.xaml.cs">
+      <DependentUpon>AddFileCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\analysis\RegisterCtr.xaml.cs">
+      <DependentUpon>RegisterCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\prog\AddProgramCtr.xaml.cs">
+      <DependentUpon>AddProgramCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\analysis\AnalysisCtr.xaml.cs">
+      <DependentUpon>AnalysisCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\BookAviCtr.xaml.cs">
+      <DependentUpon>BookAviCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\BookHotelCtr.xaml.cs">
+      <DependentUpon>BookHotelCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\BookingCtr.xaml.cs">
+      <DependentUpon>BookingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\BookServiceCtr.xaml.cs">
+      <DependentUpon>BookServiceCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\BookTransCtr.xaml.cs">
+      <DependentUpon>BookTransCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\ClientAddCtr.xaml.cs">
+      <DependentUpon>ClientAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\ClientDetailsCtr.xaml.cs">
+      <DependentUpon>ClientDetailsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\ClientsCtr.xaml.cs">
+      <DependentUpon>ClientsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\booking_page\ConfirmBookingCtr.xaml.cs">
+      <DependentUpon>ConfirmBookingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\PayCtr.xaml.cs">
+      <DependentUpon>PayCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\emp\AddSpendingCtr.xaml.cs">
+      <DependentUpon>AddSpendingCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\emp\EmpHolidaysCtr.xaml.cs">
+      <DependentUpon>EmpHolidaysCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\emp\EmpSalaryAndLoanCtr.xaml.cs">
+      <DependentUpon>EmpSalaryAndLoanCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\emp\RevenuesCtr.xaml.cs">
+      <DependentUpon>RevenuesCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\emp\SpendingsCtr.xaml.cs">
+      <DependentUpon>SpendingsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\DayActivityAddCtr.xaml.cs">
+      <DependentUpon>DayActivityAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\DayActivityCtr.xaml.cs">
+      <DependentUpon>DayActivityCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\DaysAddCtr.xaml.cs">
+      <DependentUpon>DaysAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\DaysCtr.xaml.cs">
+      <DependentUpon>DaysCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\FileBookingsCtr.xaml.cs">
+      <DependentUpon>FileBookingsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\FileDetails.xaml.cs">
+      <DependentUpon>FileDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\prog\AddTrProgCtr.xaml.cs">
+      <DependentUpon>AddTrProgCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\prog\ProgramsDetails.xaml.cs">
+      <DependentUpon>ProgramsDetails.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\prog\TrProgCtr.xaml.cs">
+      <DependentUpon>TrProgCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\prog\ProgCtr.xaml.cs">
+      <DependentUpon>ProgCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\tasks\AvTasks.xaml.cs">
+      <DependentUpon>AvTasks.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\tasks\FileTasksControll.xaml.cs">
+      <DependentUpon>FileTasksControll.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\sub_controller\ViewTaskCtr.xaml.cs">
+      <DependentUpon>ViewTaskCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\tasks\HotelTasks.xaml.cs">
+      <DependentUpon>HotelTasks.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\tasks\RoomTasks.xaml.cs">
+      <DependentUpon>RoomTasks.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\tasks\ServiceTasks.xaml.cs">
+      <DependentUpon>ServiceTasks.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\tasks\TransportTasks.xaml.cs">
+      <DependentUpon>TransportTasks.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\user\AddUserCtr.xaml.cs">
+      <DependentUpon>AddUserCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\user\DatabaseCtr.xaml.cs">
+      <DependentUpon>DatabaseCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\user\ReportsCtr.xaml.cs">
+      <DependentUpon>ReportsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\user\UsersCtr.xaml.cs">
+      <DependentUpon>UsersCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pagination\Commands\FirstPageCommand.cs" />
+    <Compile Include="pagination\Commands\LastPageCommand.cs" />
+    <Compile Include="pagination\Commands\NextPageCommand.cs" />
+    <Compile Include="pagination\Commands\PreviousPageCommand.cs" />
+    <Compile Include="pagination\Models\Person.cs" />
+    <Compile Include="pagination\Models\RoomListModel.cs" />
+    <Compile Include="pagination\ViewModels\BaseViewModel.cs" />
+    <Compile Include="pagination\ViewModels\MainViewModel.cs" />
+    <Compile Include="pagination\Views\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pagination\Views\PaginationElements.xaml.cs">
+      <DependentUpon>PaginationElements.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PrintTestWindow.xaml.cs">
+      <DependentUpon>PrintTestWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="reports\accounts\BookReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="reports\ActiveTaskCrystalReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ActiveTaskCrystalReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="reports\ActiveTasks.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ActiveTasks.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="reports\AviationCryReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AviationCryReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="reports\BookingCryReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BookingCryReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="reports\HotelCryReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HotelCryReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="reports\ReportsWindow.xaml.cs">
+      <DependentUpon>ReportsWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="reports\RoomListCryReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RoomListCryReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="reports\ServiceCryReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ServiceCryReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="reports\TransportCrt.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TransportCrt.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="TestWindow.xaml.cs">
+      <DependentUpon>TestWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="test_wins\Test2Window.xaml.cs">
+      <DependentUpon>Test2Window.xaml</DependentUpon>
+    </Compile>
+    <Page Include="cust_ctr\HintedTextBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cust_ctr\RequiredHintLabel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cust_ctr\RightHintTextBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cust_ctr\TopDatePicker.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cust_ctr\TopHitTextBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="cust_report\BookReportCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="FileWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="classses\CommonMethods.cs" />
+    <Compile Include="classses\DB.cs" />
+    <Compile Include="pages\controller\AccountsController.xaml.cs">
+      <DependentUpon>AccountsController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\AddAviationController.xaml.cs">
+      <DependentUpon>AddAviationController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\emp\EmployeesController.xaml.cs">
+      <DependentUpon>EmployeesController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\HotelCruiseAddCtr.xaml.cs">
+      <DependentUpon>HotelCruiseAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\ServicesAddCtr.xaml.cs">
+      <DependentUpon>ServicesAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\TransportationAddCtr.xaml.cs">
+      <DependentUpon>TransportationAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\AgencyAddCtr.xaml.cs">
+      <DependentUpon>AgencyAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\AgencyCtr.xaml.cs">
+      <DependentUpon>AgencyCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\CompanyAddCtr.xaml.cs">
+      <DependentUpon>CompanyAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\CompanyCtr.xaml.cs">
+      <DependentUpon>CompanyCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\ContactsCtr.xaml.cs">
+      <DependentUpon>ContactsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\FileCtr.xaml.cs">
+      <DependentUpon>FileCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\FilesCtr.xaml.cs">
+      <DependentUpon>FilesCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\prog\ProgramsCtr.xaml.cs">
+      <DependentUpon>ProgramsCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\RoomListAddCtr.xaml.cs">
+      <DependentUpon>RoomListAddCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\RoomListCtr.xaml.cs">
+      <DependentUpon>RoomListCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\manager_pages\TasksCtr.xaml.cs">
+      <DependentUpon>TasksCtr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\sub_controller\ContactDetailsController.xaml.cs">
+      <DependentUpon>ContactDetailsController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\sub_controller\NewAviationController.xaml.cs">
+      <DependentUpon>NewAviationController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\sub_controller\NewTaskController.xaml.cs">
+      <DependentUpon>NewTaskController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PopupWindow.xaml.cs">
+      <DependentUpon>PopupWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Resourses\Langs1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Langs.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resourses\LocalizedLangs.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="pages\accountings\BookingAccounting.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="pages\accountings\AllAccountsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\AvAcountingsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\HotelAccountCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\PricesAccountingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\ProgramAccountingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\RoomlistAccountCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\AllTransacAccount.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="pages\accountings\SafeAccountingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\SafeCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\SafeHistory.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\ServiceAccountingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\TransacCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\accountings\TransportAccountingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\add_controller\AddActivityCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\add_controller\AddBookingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\add_controller\AddClientCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\add_controller\AddDayCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\add_controller\AddFileCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\analysis\RegisterCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\prog\AddProgramCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\analysis\AnalysisCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\BookAviCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\BookHotelCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\BookingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\BookServiceCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\BookTransCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\ClientAddCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\ClientDetailsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\ClientsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\booking_page\ConfirmBookingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\AccountsController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\AddAviationController.xaml" />
+    <Page Include="pages\controller\AviationController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\PayCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\emp\EmpHolidaysCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\emp\EmployeesController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\HotelCruiseAddCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\HotelCruiseController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\ManagerController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\ServicesAddCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\ServicesController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\SettingsController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\TransportationAddCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\controller\TransportationController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\emp\AddSpendingCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\emp\EmpSalaryAndLoanCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\emp\RevenuesCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\emp\SpendingsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\LoginPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\ManagerPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\AgencyAddCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\AgencyCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\CompanyAddCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\CompanyCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\ContactsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\DayActivityAddCtr.xaml" />
+    <Page Include="pages\manager_pages\DayActivityCtr.xaml" />
+    <Page Include="pages\manager_pages\DaysAddCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\DaysCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\FileBookingsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\FileCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\FileDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\FilesCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\prog\AddTrProgCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\prog\ProgramsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\prog\ProgramsDetails.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\RoomListAddCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\RoomListCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\manager_pages\TasksCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\prog\TrProgCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\prog\ProgCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\sub_controller\ContactDetailsController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\tasks\AvTasks.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\tasks\FileTasksControll.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\sub_controller\NewAviationController.xaml" />
+    <Page Include="pages\sub_controller\NewTaskController.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\sub_controller\ViewTaskCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\tasks\HotelTasks.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\tasks\RoomTasks.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\tasks\ServiceTasks.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\tasks\TransportTasks.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\user\AddUserCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\user\DatabaseCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\user\ReportsCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\user\UsersCtr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pagination\Views\MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="pagination\Views\PaginationElements.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="PopupWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PrintTestWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="reports\ReportsWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TestWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="test_wins\Test2Window.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\DarkTheme.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\LightTheme.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="pages\controller\AviationController.xaml.cs">
+      <DependentUpon>AviationController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\HotelCruiseController.xaml.cs">
+      <DependentUpon>HotelCruiseController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\ManagerController.xaml.cs">
+      <DependentUpon>ManagerController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\ServicesController.xaml.cs">
+      <DependentUpon>ServicesController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\SettingsController.xaml.cs">
+      <DependentUpon>SettingsController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\controller\TransportationController.xaml.cs">
+      <DependentUpon>TransportationController.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\LoginPage.xaml.cs">
+      <DependentUpon>LoginPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\ManagerPage.xaml.cs">
+      <DependentUpon>ManagerPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Resource Include="imgs\detailsWhite.png" />
+    <Resource Include="imgs\bookWhite.png" />
+    <Resource Include="imgs\delete.png" />
+    <Resource Include="imgs\edit.png" />
+    <Resource Include="imgs\activity.png" />
+    <Resource Include="imgs\login_background.jpg" />
+    <Resource Include="imgs\dark.png" />
+    <Resource Include="imgs\dark_back.jpg" />
+    <Resource Include="imgs\delete_icon.png" />
+    <Resource Include="imgs\hide.png" />
+    <Resource Include="imgs\max_min.png" />
+    <Resource Include="imgs\calc.png" />
+    <Resource Include="imgs\light.png" />
+    <Resource Include="imgs\backup.png" />
+    <Resource Include="imgs\restor.png" />
+    <Resource Include="imgs\printer.png" />
+    <Resource Include="imgs\co_log.png" />
+    <Resource Include="imgs\co_log-100.jpg" />
+    <Resource Include="imgs\new-icon.png" />
+    <Resource Include="imgs\mg3d.png" />
+    <Resource Include="imgs\booking3d.png" />
+    <Resource Include="imgs\account3d.png" />
+    <Resource Include="imgs\bus3d.png" />
+    <Resource Include="imgs\plane3d.png" />
+    <Resource Include="imgs\room3d.png" />
+    <Resource Include="imgs\service3d.png" />
+    <Resource Include="imgs\ok.ico" />
+    <Resource Include="imgs\hotel3d.png" />
+    <Resource Include="imgs\refresh-button.png" />
+    <Resource Include="imgs\setting3d.png" />
+    <Resource Include="imgs\clients.png" />
+    <Resource Include="imgs\contact3d.png" />
+    <Resource Include="imgs\db.png" />
+    <Resource Include="imgs\files.png" />
+    <Resource Include="imgs\tasks.png" />
+    <Resource Include="imgs\WhatsApp Image 2023-03-02 at 2.24.57 PM.jpeg" />
+    <Resource Include="imgs\emp.png" />
+    <Resource Include="imgs\report.png" />
+    <Resource Include="imgs\users.png" />
+    <Resource Include="imgs\transport3d.png" />
+    <Resource Include="imgs\copy.png" />
+    <Resource Include="imgs\new.png" />
+    <Resource Include="imgs\save.png" />
+    <Resource Include="imgs\star.png" />
+    <Resource Include="imgs\agency3d.png" />
+    <Resource Include="imgs\prices3d.png" />
+    <Resource Include="imgs\client.png" />
+    <Resource Include="imgs\safe.png" />
+    <Resource Include="imgs\wallet.png" />
+    <Resource Include="imgs\workers.png" />
+    <Resource Include="imgs\calender.png" />
+    <Resource Include="imgs\day-off.png" />
+    <Resource Include="imgs\papermoney.png" />
+    <Resource Include="imgs\menu.png" />
+    <Resource Include="imgs\menuWhite.png" />
+    <Resource Include="co_log.ico" />
+    <Resource Include="imgs\history.png" />
+    <EmbeddedResource Include="Report1.rdlc" />
+    <EmbeddedResource Include="reports\accounts\BookReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>BookReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reports\ActiveTaskCrystalReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ActiveTaskCrystalReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reports\AviationCryReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AviationCryReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reports\BookingCryReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>BookingCryReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reports\HotelCryReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>HotelCryReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reports\rdlc_reports\ArrivalReport.rdlc" />
+    <EmbeddedResource Include="reports\Report2.rdlc" />
+    <EmbeddedResource Include="reports\RoomListCryReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>RoomListCryReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reports\ServiceCryReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ServiceCryReport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reports\TransportCrt.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>TransportCrt.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resourses\Langs.ar.resx" />
+    <EmbeddedResource Include="Resourses\Langs.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Langs1.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="data_sets\ActiveTaskDataSet.xsc">
+      <DependentUpon>ActiveTaskDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="data_sets\ActiveTaskDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ActiveTaskDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="data_sets\ActiveTaskDataSet.xss">
+      <DependentUpon>ActiveTaskDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="data_sets\ArrivalDataSet.xsc">
+      <DependentUpon>ArrivalDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="data_sets\ArrivalDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ArrivalDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="data_sets\ArrivalDataSet.xss">
+      <DependentUpon>ArrivalDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet1.xsc">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="DataSet1.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSet1.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSet1.xss">
+      <DependentUpon>DataSet1.xsd</DependentUpon>
+    </None>
+    <Resource Include="fonts\Raleway-Black.ttf" />
+    <Resource Include="fonts\Raleway-BlackItalic.ttf" />
+    <Resource Include="fonts\Raleway-Bold.ttf" />
+    <Resource Include="fonts\Raleway-BoldItalic.ttf" />
+    <Resource Include="fonts\Raleway-ExtraBold.ttf" />
+    <Resource Include="fonts\Raleway-ExtraBoldItalic.ttf" />
+    <Resource Include="fonts\Raleway-ExtraLight.ttf" />
+    <Resource Include="fonts\Raleway-ExtraLightItalic.ttf" />
+    <Resource Include="fonts\Raleway-Italic.ttf" />
+    <Resource Include="fonts\Raleway-Light.ttf" />
+    <Resource Include="fonts\Raleway-LightItalic.ttf" />
+    <Resource Include="fonts\Raleway-Medium.ttf" />
+    <Resource Include="fonts\Raleway-MediumItalic.ttf" />
+    <Resource Include="fonts\Raleway-Regular.ttf" />
+    <Resource Include="fonts\Raleway-SemiBold.ttf" />
+    <Resource Include="fonts\Raleway-SemiBoldItalic.ttf" />
+    <Resource Include="fonts\Raleway-Thin.ttf" />
+    <Resource Include="fonts\Raleway-ThinItalic.ttf" />
+    <None Include="data_sets\BookingsDS.xsc">
+      <DependentUpon>BookingsDS.xsd</DependentUpon>
+    </None>
+    <None Include="data_sets\BookingsDS.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>BookingsDS.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="data_sets\BookingsDS.xss">
+      <DependentUpon>BookingsDS.xsd</DependentUpon>
+    </None>
+    <None Include="data_sets\ServiceDS.xsc">
+      <DependentUpon>ServiceDS.xsd</DependentUpon>
+    </None>
+    <None Include="data_sets\ServiceDS.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ServiceDS.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="data_sets\ServiceDS.xss">
+      <DependentUpon>ServiceDS.xsd</DependentUpon>
+    </None>
+    <None Include="data_sets\TransportDS.xsc">
+      <DependentUpon>TransportDS.xsd</DependentUpon>
+    </None>
+    <None Include="data_sets\TransportDS.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TransportDS.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="data_sets\TransportDS.xss">
+      <DependentUpon>TransportDS.xsd</DependentUpon>
+    </None>
+    <None Include="license.key" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="reports\ActiveTasks.xsc">
+      <DependentUpon>ActiveTasks.xsd</DependentUpon>
+    </None>
+    <None Include="reports\ActiveTasks.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ActiveTasks.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="reports\ActiveTasks.xss">
+      <DependentUpon>ActiveTasks.xsd</DependentUpon>
+    </None>
+    <None Include="reports_modern\Order.mrt" />
+    <None Include="sharazad.laccdb" />
+    <Resource Include="imgs\file.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="imgs\next.png" />
+    <Resource Include="imgs\prev.png" />
+    <Resource Include="imgs\reopen.png" />
+    <Content Include="sharazad.accdb">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="reports\for_client\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props'))" />
+  </Target>
+</Project>

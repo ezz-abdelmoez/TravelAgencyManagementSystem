@@ -1,0 +1,247 @@
+﻿<UserControl x:Class="Travel_Company.pages.controller.HotelCruiseAddCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.controller"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             Loaded="HotelCruiseAddCtr_OnLoaded"
+             mc:Ignorable="d" 
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit">
+    <StackPanel  Margin="10">
+        
+
+        <Label Content="{lex:Loc Key=hotel_cruise_details}" 
+               Grid.ColumnSpan="2" FontSize="30"/>
+
+       <StackPanel Grid.Column="2" Visibility="Collapsed">
+           <Button  Name="deleteBtn" Click="DeleteBtn_OnClick"  Width="100" 
+                   Style="{DynamicResource dangerBtn}"
+                   Content="Delete" Height="30" Margin="5 5"/>
+           <Button  Name="cancelBtn" Click="cancelBtn_Click" 
+                   Content="Cancel" Height="30" Margin="5 5"/>
+
+       </StackPanel>
+
+        <Border Grid.Column="3" Name="saveBtn" 
+                Style="{DynamicResource imag_border}"
+                MouseDown="saveBtn_Click" ToolTip="{lex:Loc Key=save}" Height="80" Margin="5 5">
+            <Image Source="../../imgs/save.png"></Image>
+        </Border>
+
+
+
+
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=file_number}"></Label>
+                    </Border>
+
+                    <ComboBox x:Name="bookingCombo" SelectedIndex="0"
+                      IsEditable="True"
+                      ItemsSource="{Binding}"
+                      SelectedValuePath="booking_id"
+                      DisplayMemberPath="booking_name"
+                     Width="300"  />
+                </StackPanel>
+                <Label Name="bookReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=host_name}"></Label>
+                    </Border>
+
+                    <TextBox Name="hostNameTB" Width="300" />
+                </StackPanel>
+                <Label Name="hostNameReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+
+                <!-- -->
+                <!-- <Label Grid.Row="2" VerticalAlignment="Center"  Visibility="Collapsed" -->
+                <!--        Content="{lex:Loc Key=travel_date}"></Label> -->
+                <!-- <DatePicker Name="travelDate" Grid.Row="2" Height="30"  -->
+                <!--             Visibility="Collapsed" Margin="10 0" Grid.Column="1" /> -->
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=nights}"></Label>
+                    </Border>
+
+                    <TextBox Name="nightsTB" Grid.Row="4"  
+                     PreviewTextInput="NightsTB_OnPreviewTextInput"
+                     TextChanged="NightsTB_OnTextChanged"
+                     Width="300" Grid.Column="1" />
+                </StackPanel>
+                <Label Name="nightReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=quantity}"></Label>
+                    </Border>
+
+                    <TextBox Name="qtyTB" Grid.Row="3"  
+                     PreviewTextInput="NightsTB_OnPreviewTextInput"
+                     TextChanged="NightsTB_OnTextChanged"
+                     Width="300" Grid.Column="1" />
+                </StackPanel>
+                <Label Name="qtyReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+
+
+
+
+
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=status}"></Label>
+                    </Border>
+
+                    <TextBox x:Name="statusTB" Width="300"/>
+                </StackPanel>
+                <Label Name="statusReq" Foreground="Red" Visibility="Collapsed"/>
+            </StackPanel>
+
+
+            <StackPanel Grid.Column="1">
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=basis}"></Label>
+                    </Border>
+
+                    <TextBox x:Name="basisTB"  Width="300" />
+                </StackPanel>
+                <Label Name="basisReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=from_date}"></Label>
+                    </Border>
+
+                    <DatePicker Name="fromDate" Grid.Row="2" Width="300"
+                        TextBoxBase.TextChanged="NightsTB_OnTextChanged"/>
+                </StackPanel>
+                <Label Name="fromDateReq" Foreground="Red" Visibility="Collapsed"/>
+
+                <!-- right -->
+
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=to_date}"></Label>
+                    </Border>
+
+                    <DatePicker x:Name="toDate" Width="300"
+                       />
+                </StackPanel>
+                <Label Name="toDateReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+
+
+
+
+
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=cost}"></Label>
+                    </Border>
+
+                    <TextBox x:Name="priceTB"  Width="300"
+                     PreviewTextInput="PriceTB_OnPreviewTextInput"
+            />
+                </StackPanel>
+                <Label Name="priceReq" Foreground="Red" Visibility="Collapsed"/>
+
+
+
+                <StackPanel Orientation="Horizontal" Margin="0 10">
+                    <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                        <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=sale_price}"></Label>
+                    </Border>
+
+                    <TextBox x:Name="salePriceTB"  Grid.Row="6" 
+                     PreviewTextInput="PriceTB_OnPreviewTextInput"
+                     Width="300" />
+                </StackPanel>
+                <Label Name="salePriceReq" Foreground="Red" Visibility="Collapsed"/>
+
+            </StackPanel>
+        </Grid>
+
+
+
+    </StackPanel>
+</UserControl>

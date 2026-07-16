@@ -1,0 +1,66 @@
+﻿<Window x:Class="Travel_Company.PopupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Travel_Company"
+        MouseDown="PopupWindow_OnMouseDown"
+        mc:Ignorable="d"
+        Title="PopupWindow" SizeToContent="Manual"
+        Loaded="PopupWindow_OnLoaded"
+        Height="800"
+        Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        ResizeMode="CanResizeWithGrip"
+        WindowStyle="None"
+        AllowsTransparency="True"
+>
+
+    <Border CornerRadius="20" Margin="5" Background="{DynamicResource pageBackground}"
+            Style="{DynamicResource border_style}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <Border  
+                Background="Gray" 
+                CornerRadius="0, 0, 20, 20"
+                VerticalAlignment="Bottom" HorizontalAlignment="Right"
+            >
+                <StackPanel Orientation="Horizontal">
+
+                    <Border Style="{StaticResource imag_border}" x:Name="hideBorder"
+                            BorderThickness="2" CornerRadius="50"
+                            Height="40" Width="40" Margin="5,0,0,0">
+                        <Image MouseDown="Hide_Img" Source="imgs/hide.png" Stretch="Fill"/>
+                    </Border>
+
+                    <Border x:Name="minBorder" Style="{StaticResource imag_border}"
+                            BorderThickness="2" CornerRadius="50"
+                            Height="40" Width="40" Margin="5,0,0,0">
+                        <Image MouseDown="min_max_img" Source="imgs/max_min.png" 
+                               Stretch="Fill"/>
+                    </Border>
+
+                    <Border x:Name="closeBorder" Style="{StaticResource imag_border}"
+                            BorderThickness="2" CornerRadius="50"
+                            Height="40" Width="40" Margin="5,0,0,0">
+                        <Image  
+                            MouseDown="exit_img"
+                            Cursor="Hand" Source="imgs/delete_icon.png" Stretch="Fill"
+                            ToolTip="Exit"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Grid x:Name="popupContainer" Grid.Row="1">
+        
+            </Grid>
+        </Grid>
+    </Border>
+    
+    
+</Window>

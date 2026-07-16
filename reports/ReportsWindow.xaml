@@ -1,0 +1,19 @@
+﻿<Window 
+        x:Class="Travel_Company.reports.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewer="clr-namespace:SAPBusinessObjects.WPF.Viewer;assembly=SAPBusinessObjects.WPF.Viewer"
+        mc:Ignorable="d"
+        Loaded="ReportsWindow_OnLoaded"
+        Title="ReportsWindow" Height="450" Width="800">
+    <Grid>
+        <!--<WindowsFormsHost Grid.Row="1">
+            <rep:ReportViewer x:Name="reportViewer" Width="500" Height="200"/>
+        </WindowsFormsHost>-->
+        
+        <viewer:CrystalReportsViewer Name="reportViewer1"/>
+        
+    </Grid>
+</Window>

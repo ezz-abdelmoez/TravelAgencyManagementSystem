@@ -1,0 +1,201 @@
+﻿<UserControl x:Class="Travel_Company.pages.accountings.PricesAccountingCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.accountings"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+
+    <ScrollViewer  VerticalScrollBarVisibility="Auto" 
+                   HorizontalScrollBarVisibility="Auto">
+        <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Label Content="{lex:Loc Key=prices_add}" HorizontalAlignment="Center"
+               FontSize="24" FontWeight="Bold"></Label>
+
+        <Border Height="80" HorizontalAlignment="Right" Margin="10"
+                Style="{StaticResource imag_border}">
+            <Image Source="../../imgs/save.png" MouseDown="update_prices_img_md"></Image>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="50"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+            </Grid.RowDefinitions>
+
+
+            <StackPanel Margin="10">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="avRadioPrice" GroupName="av_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="avPriceCon" IsEnabled="False">
+                    <Label Content="{lex:Loc Key=aviation_price}"></Label>
+                    <TextBox Name="avPriceTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="10" Grid.Column="1">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked"  Name="avRadioPercent" GroupName="av_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="avPercentCon">
+                    <Label Content="{lex:Loc Key=aviation_percent}"></Label>
+                    <TextBox Name="avPercentTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Margin="10" Grid.Row="1">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="transportRadioPrice"
+                                 GroupName="transport_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="transportPriceCon" IsEnabled="False">
+                    <Label Content="{lex:Loc Key=transport_price}"></Label>
+                    <TextBox Name="transportPriceTB"  Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="10" Grid.Column="1" Grid.Row="1">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="transportRadioPercent"
+                                 GroupName="transport_group" ></RadioButton>
+                </Viewbox>
+                <StackPanel Name="transportPercentCon">
+                    <Label Content="{lex:Loc Key=transport_percent}"></Label>
+                    <TextBox Name="transportPercentTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Margin="10" Grid.Row="2">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="serviceRadioPrice" 
+                                 GroupName="service_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="servicePriceCon" IsEnabled="False">
+                    <Label Content="{lex:Loc Key=service_price}"></Label>
+                    <TextBox Name="servicePriceTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="10" Grid.Column="1" Grid.Row="2">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="serviceRadioPercent" 
+                                  GroupName="service_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="servicePercentCon">
+                    <Label Content="{lex:Loc Key=service_percent}"></Label>
+                    <TextBox Name="servicePercentTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Margin="10" Grid.Row="3">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="hotelRadioPrice" 
+                                 GroupName="hotel_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="hotelPriceCon" IsEnabled="False">
+                    <Label Content="{lex:Loc Key=hotel_cruise_price}"></Label>
+                    <TextBox Name="hotelPriceTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="10" Grid.Column="1" Grid.Row="3">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="hotelRadioPercent" 
+                                 GroupName="hotel_group" ></RadioButton>
+                </Viewbox>
+                <StackPanel Name="hotelPercentCon">
+                    <Label Content="{lex:Loc Key=hotel_cruise_percent}"></Label>
+                    <TextBox Name="hotelPercentTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+
+
+            <StackPanel Margin="10" Grid.Row="0" Grid.Column="3">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="sglRadioPrice" 
+                                 GroupName="sgl_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="sglPriceCon" IsEnabled="False">
+                    <Label Content="{lex:Loc Key=sgl_price}"></Label>
+                    <TextBox Name="sglPriceTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="10" Grid.Row="0" Grid.Column="4">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="sglRadioPercent" 
+                                 GroupName="sgl_group" ></RadioButton>
+                </Viewbox>
+                <StackPanel Name="sglPercentCon">
+                    <Label Content="{lex:Loc Key=sgl_percent}"></Label>
+                    <TextBox Name="sglPercentTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Margin="10" Grid.Row="1" Grid.Column="3">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="dblRadioPrice" 
+                                 GroupName="dbl_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="dblPriceCon" IsEnabled="False">
+                    <Label Content="{lex:Loc Key=dbl_price}"></Label>
+                    <TextBox Name="dblPriceTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="10" Grid.Column="4" Grid.Row="1">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="dblRadioPercent" 
+                                 GroupName="dbl_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="dblPercentCon">
+                    <Label Content="{lex:Loc Key=dbl_percent}"></Label>
+                    <TextBox Name="dblPercentTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Margin="10" Grid.Row="2" Grid.Column="3">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="tplRadioPrice" GroupName="tpl_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="tplPriceCon" IsEnabled="False">
+                    <Label Content="{lex:Loc Key=tpl_price}"></Label>
+                    <TextBox Name="tplPriceTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="10" Grid.Row="2" Grid.Column="4">
+                <Viewbox Height="20" HorizontalAlignment="Left">
+                    <RadioButton Checked="AvRadioPrice_OnChecked" Name="tplRadioPercent" 
+                                 GroupName="tpl_group"></RadioButton>
+                </Viewbox>
+                <StackPanel Name="tplPercentCon">
+                    <Label Content="{lex:Loc Key=tpl_percent}"></Label>
+                    <TextBox Name="tplPercentTB" Text="{Binding Value, StringFormat={}{0:#.##}}"></TextBox>
+                </StackPanel>
+            </StackPanel>
+
+        </Grid>
+            
+    </Grid>
+    </ScrollViewer>
+    
+</UserControl>

@@ -1,0 +1,179 @@
+﻿<UserControl x:Class="Travel_Company.pages.emp.RevenuesCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.emp"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+    <Border Background="{DynamicResource pageBackground}"
+            CornerRadius="20" Padding="5">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            
+            <WrapPanel Orientation="Horizontal"  Name="wrapComboPanel"
+                       Margin="0 0 100 0"
+                       Grid.ColumnSpan="2">
+
+                    <StackPanel Name="bookCon">
+                        <Label Content="{lex:Loc Key=file_name}"/>
+                        <ComboBox Name="addedbyCombo" Height="30" Margin=" 5"
+                                  IsEditable="True"
+                                  TextBoxBase.TextChanged="AddedbyCombo_OnTextChanged"
+                                  ItemsSource="{Binding}"
+                                  DisplayMemberPath="user_name"
+                                  SelectedValuePath="user_id"
+                        />
+                    </StackPanel>
+
+                <StackPanel>
+                    <Label Content="{lex:Loc Key=from_date}"/>
+                    <DatePicker Name="fromDate" Height="30" Margin="5"
+                                SelectedDateChanged="ToDate_OnSelectedDateChanged"/>
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="{lex:Loc Key=to_date}"/>
+                    <DatePicker Name="toDate" Height="30" Margin="5"
+                                SelectedDateChanged="ToDate_OnSelectedDateChanged"/>
+                </StackPanel>
+            </WrapPanel>
+
+            <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Border x:Name="resetBorder" MouseDown="refresh_spending_md"
+                     Margin="10 5" 
+                    Height="80" Style="{DynamicResource imag_border}"
+                    ToolTip="{lex:Loc Key=refresh}">
+                <Image Source="../../imgs/refresh-button.png" ></Image>
+            </Border>
+            <Border  MouseDown="add_new_spend_md"
+                    Margin="10 5" 
+                    Height="80" Style="{DynamicResource imag_border}"
+                    ToolTip="{lex:Loc Key=new}">
+                <Image Source="../../imgs/new-icon.png" ></Image>
+            </Border>
+        </StackPanel>
+
+            <StackPanel Grid.Row="1" HorizontalAlignment="Left" Margin="10">
+                <Label Content="{lex:Loc Key=safe_balance}"></Label>
+                <TextBox Name="safeBalanceTB" Width="100" IsEnabled="False"></TextBox>
+            </StackPanel>
+            
+
+            <ListView x:Name="spendListview"  Grid.Row="3"
+                                  HorizontalContentAlignment="Stretch"
+                                      ScrollViewer.VerticalScrollBarVisibility="auto"
+                                  ItemsSource="{Binding}">
+
+                <ListView.View>
+                    <GridView>
+
+                        <GridViewColumn Width="60" Header="{lex:Loc Key=no}"
+                                        DisplayMemberBinding="{Binding RelativeSource=
+                                 {RelativeSource FindAncestor, AncestorType={x:Type ListViewItem}}, 
+                                  Converter={StaticResource IndexConverter}}" />
+
+                        <GridViewColumn Header="{lex:Loc Key=date}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Label Content="{Binding Path=tran_date, StringFormat=d}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{lex:Loc Key=amount}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Label Content="{Binding Path=tran_amount}" 
+                                           Foreground="White"
+                                           Background="{Binding Path=tran_dir, 
+                                    Converter={StaticResource isPaidConverter}, 
+                                    ConverterParameter=1}"
+                                              Padding="5"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        
+
+                        <GridViewColumn Header="{lex:Loc Key=description}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox TextWrapping="Wrap" 
+                                               VerticalScrollBarVisibility="Auto"
+                                               AcceptsReturn="True"
+                                               Width="auto" MaxWidth="250"
+                                               Height="auto" MaxHeight="60"
+                                               Text="{Binding Path=tran_desc}"
+                                               Padding="5"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{lex:Loc Key=notes}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox TextWrapping="Wrap" 
+                                             VerticalScrollBarVisibility="Auto"
+                                             AcceptsReturn="True"
+                                             Width="auto" MaxWidth="250"
+                                             Height="auto" MaxHeight="60"  
+                                             Text="{Binding Path=tran_notes}" 
+                                             Padding="5"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+
+                        <GridViewColumn Header="{lex:Loc Key=addedby}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Label Content="{Binding Path=user_name}" 
+                                            Padding="5"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{lex:Loc Key=delete}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border HorizontalAlignment="Center" 
+                                            MouseDown="delete_revenue_md"
+                                            ToolTip="{lex:Loc Key=delete}"
+                                            Style="{StaticResource imag_border}">
+                                        <Image Width="30" Height="30" Source="/imgs/delete.png"/>
+                                    </Border>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                    </GridView>
+                </ListView.View>
+
+            </ListView>
+
+           <StackPanel Grid.Row="4" Margin="10" Orientation="Horizontal">
+
+               <StackPanel Orientation="Horizontal">
+                   <Label Content="{lex:Loc Key=total}"/>
+                   <TextBox IsEnabled="False" Name="tot" MinWidth="150" Grid.Column="1"/>
+               </StackPanel>
+
+               <StackPanel Orientation="Horizontal">
+                   <Label Content="{lex:Loc Key=total_revenues}"/>
+                   <TextBox IsEnabled="False" Name="totrevenus" MinWidth="150" Grid.Column="1"/>
+               </StackPanel>
+
+           </StackPanel>
+
+        </Grid>
+    </Border>
+</UserControl>

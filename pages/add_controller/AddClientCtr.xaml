@@ -1,0 +1,129 @@
+﻿<UserControl x:Class="Travel_Company.pages.add_controller.AddClientCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.add_controller"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="User Name" FontSize="24"/>
+
+        <Button Name="saveBtn"  Grid.Column="4" 
+                Content="Save" Margin="10 5"/>
+        <Button x:Name="cancelBtn" 
+                Grid.Column="3" Content="Close" Margin="10 5"/>
+
+
+        <Border Background="gray" Grid.Row="2" Grid.RowSpan="4" Margin="5">
+
+        </Border>
+        <Button Content="Edit Picture" Grid.Row="6" Margin="5"/>
+
+        <Label Content="Fist Name" Grid.Column="1" Grid.Row="2" VerticalAlignment="Center" />
+        <TextBox Name="fNameTB" Grid.Row="2" Grid.Column="2" Height="25" Margin="10 0"/>
+
+        <Label Content="Last Name" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center"/>
+        <TextBox Name="lNameTB" Grid.Row="3" Grid.Column="2" Height="25" Margin="10 0"/>
+
+        <Label Content="Passport Number" Grid.Column="1" Grid.Row="4" VerticalAlignment="Center"/>
+        <TextBox Name="passTB" Grid.Row="4" Grid.Column="2" Height="25" Margin="10 0"/>
+
+        <Label Content="File Name" Grid.Column="1" Grid.Row="5" VerticalAlignment="Center"/>
+        <ComboBox Name="fileCombo" Grid.Row="5" Grid.Column="2" Height="25" Margin="10 0"
+                  ItemsSource="{Binding}"
+                  IsEditable="True"
+                  DisplayMemberPath="file_name"
+                  SelectedValuePath="file_id"
+                  />
+
+        <Label Content="E-mail" Grid.Column="1" Grid.Row="6" VerticalAlignment="Center"/>
+        <TextBox x:Name="emailTB" Grid.Row="6" Grid.Column="2" Height="25" Margin="10 0"/>
+
+        <Label Content="E-mail" Grid.Column="1" Grid.Row="7" VerticalAlignment="Center"/>
+        <StackPanel x:Name="gender" Grid.Row="7" Grid.Column="2" Height="25" Margin="10 0"
+                    Orientation="Horizontal" VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+            <RadioButton Name="maleRadio" Content="Male" IsChecked="True" GroupName="genRadio"
+                         Margin="0 0 20 0"/>
+            <RadioButton Name="femaleRadio" Content="Female" GroupName="genRadio"/>
+        </StackPanel>
+
+        <Button x:Name="mapBtn" Visibility="Hidden" Grid.Row="9" Grid.Column="2" Margin="10 5" Content="Click to Map"/>
+
+        <Label Content="City" Grid.Column="1" Grid.Row="12" VerticalAlignment="Center"/>
+        <TextBox Name="city" Grid.Row="12" Grid.Column="2" Height="25" Margin="10 0"/>
+
+        <Label Content="State/Province" Grid.Column="1" Grid.Row="13" VerticalAlignment="Center"/>
+        <TextBox x:Name="stateTB" Grid.Row="13" Grid.Column="2" Height="25" Margin="10 0"/>
+
+        <Label Content="Zip/Postal Code" Grid.Column="1" Grid.Row="14" VerticalAlignment="Center"/>
+        <TextBox Name="zipCodeTB" Grid.Row="14" 
+                 PreviewTextInput="HomePhoneTB_OnPreviewTextInput"
+                 Grid.Column="2" Height="25" Margin="10 0"/>
+
+        <Label Content="Country/Region" Grid.Column="1" Grid.Row="15" VerticalAlignment="Center"/>
+        <TextBox Name="countryTB" Grid.Row="15" Grid.Column="2" Height="25" Margin="10 0"/>
+
+
+
+        <!-- right top bussiness phone-->
+
+        <Label Content="Home Phone" Grid.Column="3" Grid.Row="3" VerticalAlignment="Center"/>
+        <TextBox  Name="homePhoneTB" Grid.Row="3" 
+                  PreviewTextInput="HomePhoneTB_OnPreviewTextInput"
+                  Grid.Column="4" Height="25" Margin="10 0"/>
+
+        <Label Content="Mobile Phone" Grid.Column="3" Grid.Row="4" VerticalAlignment="Center"/>
+        <TextBox x:Name="mobilPhoneTB" Grid.Row="4" 
+                 PreviewTextInput="HomePhoneTB_OnPreviewTextInput"
+                 Grid.Column="4" Height="25" Margin="10 0"/>
+
+        <Label Content="Fax Number" Grid.Column="3" Grid.Row="5" VerticalAlignment="Center"/>
+        <TextBox Name="faxNumberTB" Grid.Row="5" Grid.Column="4" 
+                 PreviewTextInput="HomePhoneTB_OnPreviewTextInput"
+                 Height="25" Margin="10 0"/>
+
+
+        <!-- notes -->
+        <Label Content="Notes" Grid.Column="3" Grid.Row="9" VerticalAlignment="Center"/>
+        <TextBox
+            x:Name="noteTB"
+          TextWrapping="Wrap"
+          AcceptsReturn="True"
+            Margin="5"
+            Grid.RowSpan="6"
+            Grid.ColumnSpan="2"
+          VerticalScrollBarVisibility="Auto"
+            Grid.Row="10" Grid.Column="3" 
+        />
+
+    </Grid>
+</UserControl>

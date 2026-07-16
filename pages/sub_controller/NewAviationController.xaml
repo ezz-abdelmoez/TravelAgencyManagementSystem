@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="Travel_Company.pages.sub_controller.NewAviationController"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Travel_Company.pages.sub_controller"
+             mc:Ignorable="d"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             d:DesignHeight="auto" d:DesignWidth="500">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="Task Details" 
+               VerticalAlignment="Center" FontSize="24" />
+        <StackPanel
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Grid.Column="1">
+            <Button Grid.Column="1" Margin="5" 
+                    Content="Cancel" Width="120" Height="30"/>
+            <Button Grid.Column="1" Margin="10 0" 
+                    Content="Save" Width="120" Height="30"/>
+        </StackPanel>
+        
+
+
+        <Label Content="Program Name" VerticalAlignment="Center" Grid.Row="2"/>
+        <ComboBox  VerticalAlignment="Center" 
+                  Height="25"
+                  Grid.ColumnSpan="3" Grid.Column="1" Grid.Row="2"/>
+
+        <Label Content="Travel Date" VerticalAlignment="Center" Grid.Row="3"/>
+        <ComboBox  VerticalAlignment="Center" 
+                  Height="25" Grid.Column="1" Grid.Row="3"/>
+
+        <Label Content="Arrival Date" VerticalAlignment="Center" Grid.Row="4"/>
+        <ComboBox  VerticalAlignment="Center" 
+                   Grid.Column="1" Grid.Row="4"/>
+
+        <Label Content="From Location" VerticalAlignment="Center" Grid.Row="5"/>
+        <TextBox  VerticalAlignment="Center" 
+                  Grid.Column="1" Grid.Row="5"/>
+
+        
+
+
+        <Label Content="To Location" VerticalAlignment="Center" Grid.Row="6"/>
+        <TextBox Width="auto" 
+                  Grid.Row="6" Grid.Column="1"/>
+
+        <Label Content="Departure" VerticalAlignment="Center" Grid.Row="7"/>
+        <xctk:TimePicker  VerticalAlignment="Center" 
+                  Grid.Column="1" Grid.Row="7"/>
+
+        <Label Content="Arrival" VerticalAlignment="Center" Grid.Row="8"/>
+        <xctk:TimePicker   VerticalAlignment="Center" 
+                           Grid.Column="1" Grid.Row="8"/>
+
+        <Label Content="Flight Number" VerticalAlignment="Center" Grid.Row="9"/>
+        <TextBox  VerticalAlignment="Center" 
+                  Grid.Column="1" Grid.Row="9"/>
+        
+
+    </Grid>
+</UserControl>

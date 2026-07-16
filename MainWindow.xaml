@@ -1,0 +1,140 @@
+﻿<Window 
+    x:Class="Travel_Company.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Travel_Company"
+        xmlns:lex="http://wpflocalizeextension.codeplex.com"
+        lex:LocalizeDictionary.DesignCulture="en-US"
+        lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+        lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+        MouseDown="MainWindow_OnMouseDown"
+    Loaded="MainWindow_OnLoaded"
+        Closed="MainWindow_OnClosed"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Background="{DynamicResource pageBackground}"
+        WindowStyle="None" Width="1000" Height="800"
+        ResizeMode="NoResize"
+        >
+
+    <Grid Name="mainwinGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <Border  
+                 Background="Gray" Padding="5"
+                 CornerRadius="0, 0, 20, 20"
+                 VerticalAlignment="Bottom" HorizontalAlignment="Right"
+                 >
+
+                <StackPanel Orientation="Horizontal" >
+                    <Border Style="{StaticResource imag_border}"
+                        Background="White"
+                        BorderThickness="2" CornerRadius="50"
+                        Height="40" Width="40" Margin="5,0,0,0">
+                        <Border.Effect>
+                            <DropShadowEffect ShadowDepth="10" BlurRadius="20" 
+                                          Color="{StaticResource shadow1}"/>
+                        </Border.Effect>
+                        <Image x:Name="change_mode_img" Source="../imgs/dark.png" 
+                           MouseDown="change_theme_img_md" Stretch="Fill"/>
+                    </Border>
+
+                    <Border Style="{StaticResource imag_border}"
+                        BorderThickness="2" CornerRadius="50"
+                        Height="40" Width="40" Margin="5,0,0,0">
+                        <Image Source="/imgs/calc.png" Stretch="Fill" MouseDown="calc_open_img_md"/>
+                    </Border>
+
+                    <Border Style="{StaticResource imag_border}"
+                        BorderThickness="2" CornerRadius="50"
+                        Height="40" Width="40" Margin="5,0,0,0">
+                        <Image MouseDown="Hide_Img" Source="/imgs/hide.png" Stretch="Fill"/>
+                    </Border>
+
+                    <Border Style="{StaticResource imag_border}"
+                        BorderThickness="2" CornerRadius="50"
+                        Height="40" Width="40" Margin="5,0,0,0">
+                        <Image MouseDown="min_max_img" Source="/imgs/max_min.png" 
+                           Stretch="Fill"/>
+                    </Border>
+
+                    <Border Style="{StaticResource imag_border}"
+                        BorderThickness="2" CornerRadius="50"
+                        Height="40" Width="40" Margin="5,0,0,0">
+                        <Image  
+                        MouseDown="exit_img"
+                        Cursor="Hand" Source="/imgs/delete_icon.png" Stretch="Fill"
+                        ToolTip="Exit"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+
+
+            <Grid Name="mainContainer" Grid.Row="1" >
+
+            </Grid>
+
+            <Border  Grid.Row="2"
+            Background="Gray"
+            CornerRadius="20, 20, 0, 0"
+            VerticalAlignment="Bottom"
+            HorizontalAlignment="Left">
+
+
+                <StackPanel Orientation="Horizontal">
+                    <Border CornerRadius="20, 0, 20, 0" Height="35" Margin="5" Width="130"
+                        BorderThickness="1 0 0 2" BorderBrush="White">
+
+                        <Label Content="Satureday" Name="day_of_week_lb" Foreground="White"/>
+                    </Border>
+                    <Border Height="35" CornerRadius="20, 0, 20, 0" Margin="5" Width="130" 
+                        BorderThickness="1 0 0 2" BorderBrush="White">
+
+                        <Label Content="Satureday" Name="time_lb" Foreground="White"/>
+                    </Border>
+                    <Border CornerRadius="20, 0, 20, 0" Height="35" Margin="5" 
+                        BorderThickness="1 0 0 2" BorderBrush="White">
+
+                        <Label Content="12:15:00 PM" Name="date_lb" Foreground="White"/>
+                    </Border>
+
+                    <Border CornerRadius="20, 20, 20, 0" Height="35" 
+                        Style="{DynamicResource border_style}"
+                        MouseDown="logout_md"
+                        Margin="5" Padding="10 0"
+                        Background="{StaticResource orangeDeepRadial}">
+                        <Label Content="{lex:Loc Key=logout}" Foreground="White" 
+                    />
+                    </Border>
+
+
+                    <ComboBox Text="Language" Margin="10" Name="langCombo" 
+                          SelectionChanged="langCombo_SelectionChanged">
+                        <ComboBoxItem>English</ComboBoxItem>
+                        <ComboBoxItem>العربية</ComboBoxItem>
+                    </ComboBox>
+
+                    <Border CornerRadius="20, 20, 20, 0" Height="35" 
+                        Style="{DynamicResource border_style}"
+                        MouseDown="show_user_details_md"
+                        Margin="5" Padding="10 0"
+                        Background="{StaticResource blueDarkRadial}">
+                        <Label Name="user_nameTB" Content="" 
+                           Foreground="White" 
+                    />
+                    </Border>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
+
+</Window>

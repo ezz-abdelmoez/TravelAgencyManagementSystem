@@ -1,0 +1,209 @@
+﻿<UserControl x:Class="Travel_Company.cust_report.BookReportCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.cust_report"
+             mc:Ignorable="d"  Height="29.7cm" Width="21cm"
+             Background="White">
+    <Grid Margin="20">
+        <StackPanel>
+            <Label Content="date" Margin="10 0 0 0"></Label>
+            <Border Height="50" Background="LightGray" BorderThickness="1"
+                    BorderBrush="Black">
+                <Label Content="Arrival Report By Day" FontWeight="Bold"
+                       FontSize="18" HorizontalAlignment="Center"></Label>
+            </Border>
+            <Label Content="for the date    17/12/2022" HorizontalAlignment="Center"></Label>
+
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Margin="10 0 0 0">
+                    <StackPanel Orientation="Horizontal" >
+                        <Border Background="LightGray" BorderBrush="Black"
+                                Width="120"
+                                BorderThickness="1">
+                            <Label Content="Program Name" FontWeight="SemiBold"></Label>
+                        </Border>
+                        <Border  BorderBrush="Black" Width="250"
+                                 BorderThickness="1">
+                            <Label Content="Program Name" HorizontalContentAlignment="Center"></Label>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" >
+                        <Border Background="LightGray" BorderBrush="Black"
+                                Width="120"
+                                BorderThickness="1">
+                            <Label Content="Agent Name" FontWeight="SemiBold"></Label>
+                        </Border>
+                        <Border  BorderBrush="Black" Width="200"
+                                 BorderThickness="1">
+                            <Label Content="TDS" HorizontalContentAlignment="Center"></Label>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Margin="10 0 0 0" Grid.IsSharedSizeScope="True">
+                    <StackPanel Orientation="Horizontal" >
+                        <Border Background="LightGray" BorderBrush="Black"
+                                Width="120"
+                                BorderThickness="1">
+                            <Label Content="File Number" FontWeight="SemiBold"></Label>
+                        </Border>
+                        <Border  BorderBrush="Black"
+                                 BorderThickness="1">
+                            <Label Content="Program Name" HorizontalContentAlignment="Center" Width="242"></Label>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" >
+                        <Border Background="LightGray" BorderBrush="Black"
+                                Width="120"
+                                BorderThickness="1">
+                            <Label Content="File Status" FontWeight="SemiBold"></Label>
+                        </Border>
+                        <Border  BorderBrush="Black" Width="50"
+                                 BorderThickness="1">
+                            <Label Content="OPN" HorizontalContentAlignment="Center"></Label>
+                        </Border>
+                        <Border Background="LightGray" BorderBrush="Black"
+                                Width="120"
+                                BorderThickness="1">
+                            <Label Content="Total Paxs" FontWeight="SemiBold"></Label>
+                        </Border>
+                        <Border  BorderBrush="Black" 
+                                 BorderThickness="1">
+                            <Label Content="1" HorizontalContentAlignment="Center" Width="72" ></Label>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Stretch"
+                        Margin="10 0 0 0">
+                <Border Background="LightGray" BorderBrush="Black"
+                        Width="120"
+                        BorderThickness="1">
+                    <Label Content="Notes" FontWeight="SemiBold"></Label>
+                </Border>
+                <Border  BorderBrush="Black"
+                         BorderThickness="1" Width="624" >
+                    <Label Content="notes"></Label>
+                </Border>
+            </StackPanel>
+
+
+            <StackPanel>
+                <Border Background="LightGray" BorderBrush="Black"
+                        HorizontalAlignment="Left"
+                        Width="180"
+                        BorderThickness="1">
+                    <Label Content="Agent Name" HorizontalContentAlignment="Center" 
+                           FontWeight="SemiBold"></Label>
+                </Border>
+                <ListView Style="{x:Null}" Margin="0" Padding="0"
+                          Name="roomListView" ItemsSource="{Binding}">
+                    <ListView.View>
+                        <GridView ColumnHeaderContainerStyle="{DynamicResource myHeaderStyle22}">
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <Border Background="LightGray" BorderBrush="Black" 
+                                                Width="200"
+                                                BorderThickness="1">
+                                            <Label Content="Agent Name" HorizontalContentAlignment="Center" 
+                                                   FontWeight="SemiBold"></Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border  BorderBrush="Black" 
+                                                Width="200"
+                                                BorderThickness="1">
+                                            <Label Content="{Binding Path=pax_name}"></Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <Border Background="LightGray" BorderBrush="Black" 
+                                                Width="100"
+                                                BorderThickness="1">
+                                            <Label Content="SGL" HorizontalContentAlignment="Center" 
+                                                   FontWeight="SemiBold"></Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border  BorderBrush="Black" 
+                                                 Width="100"
+                                                 BorderThickness="1">
+                                            <Label Content="{Binding Path=SGL}"></Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <Border Background="LightGray" BorderBrush="Black" 
+                                                Width="100"
+                                                BorderThickness="1">
+                                            <Label Content="DBL" HorizontalContentAlignment="Center" 
+                                                   FontWeight="SemiBold"></Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border  BorderBrush="Black" 
+                                                 Width="100"
+                                                 BorderThickness="1">
+                                            <Label Content="{Binding Path=DBL}"></Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <Border Background="LightGray" BorderBrush="Black" 
+                                                Width="100"
+                                                BorderThickness="1">
+                                            <Label Content="TPL" HorizontalContentAlignment="Center" 
+                                                   FontWeight="SemiBold"></Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border  BorderBrush="Black" 
+                                                 Width="100"
+                                                 BorderThickness="1">
+                                            <Label Content="{Binding Path=TPL}"></Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                
+            </StackPanel>
+
+        </StackPanel>
+
+
+
+    </Grid>
+</UserControl>

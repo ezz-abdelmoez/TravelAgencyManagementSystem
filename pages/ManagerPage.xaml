@@ -1,0 +1,124 @@
+﻿<UserControl x:Class="Travel_Company.pages.ManagerPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="1000" d:DesignWidth="1000">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel>
+
+            <Button Click="show_hide_side_menu_click">
+                <Image Source="/imgs/menuWhite.png" Height="30"
+                ></Image>
+            </Button>
+
+            <Viewbox>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Name="sideListBox">
+                    <StackPanel Orientation="Vertical">
+                        <ListBox Name="pagesListBox" SelectionChanged="pagesListBox_SelectionChanged"
+                             >
+
+                            <StackPanel>
+                                <Image Source="../imgs/mg3d.png" 
+                                   Width="50"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=manager}"/>
+                            </StackPanel>
+                            <StackPanel >
+                                <Image Source="../imgs/booking3d.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=booking}"/>
+                            </StackPanel>
+
+                            <StackPanel >
+                                <Image Source="../imgs/service3d.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=programes}"/>
+                            </StackPanel>
+
+                            <StackPanel>
+                                <Image Source="../imgs/plane3d.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=aviation}"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <Image Source="../imgs/bus3d.png" Width="50"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=transportation}"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <Image Source="../imgs/transport3d.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=services}"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <Image Source="../imgs/hotel3d.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=hotel_cruise}"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <Image Source="../imgs/room3d.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=room_list}"/>
+                            </StackPanel>
+                            <StackPanel Margin="5">
+                                <Image Source="../imgs/account3d.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=accounts}"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <Image Source="../imgs/safe.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                       Foreground="White" FontWeight="Bold"
+                                       Text="{lex:Loc Key=safe}"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="5">
+                                <Image Source="../imgs/setting3d.png" 
+                                   Height="50" SnapsToDevicePixels="True"/>
+                                <TextBlock HorizontalAlignment="Center" 
+                                    Foreground="White" FontWeight="Bold"
+                                    Text="{lex:Loc Key=settings}"/>
+                            </StackPanel>
+
+                        </ListBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </Viewbox>
+
+
+        </StackPanel>
+   
+
+        <Grid x:Name="departsContainer" Grid.Column="1"/>
+    </Grid>
+</UserControl>

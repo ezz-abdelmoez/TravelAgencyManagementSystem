@@ -1,0 +1,1053 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="accounts" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="agency" xml:space="preserve">
+    <value>Agency</value>
+  </data>
+  <data name="agency_id" xml:space="preserve">
+    <value>Agency Id</value>
+  </data>
+  <data name="agency_name" xml:space="preserve">
+    <value>Agency Name</value>
+  </data>
+  <data name="agent_name" xml:space="preserve">
+    <value>Agent Name</value>
+  </data>
+  <data name="arrival" xml:space="preserve">
+    <value>Arrival</value>
+  </data>
+  <data name="arrival_date" xml:space="preserve">
+    <value>Arrival Date</value>
+  </data>
+  <data name="assign_to" xml:space="preserve">
+    <value>Assign To</value>
+  </data>
+  <data name="aviation" xml:space="preserve">
+    <value>Aviation</value>
+  </data>
+  <data name="basis" xml:space="preserve">
+    <value>Basis</value>
+  </data>
+  <data name="bussiness_phone" xml:space="preserve">
+    <value>Bussiness Phone</value>
+  </data>
+  <data name="bus_number" xml:space="preserve">
+    <value>Bus Number</value>
+  </data>
+  <data name="companies" xml:space="preserve">
+    <value>Companies</value>
+  </data>
+  <data name="company" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="company_id" xml:space="preserve">
+    <value>company_id</value>
+  </data>
+  <data name="company_name" xml:space="preserve">
+    <value>Company Name</value>
+  </data>
+  <data name="complele" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="contacts" xml:space="preserve">
+    <value>Contacts</value>
+  </data>
+  <data name="contact_name" xml:space="preserve">
+    <value>Contact Name</value>
+  </data>
+  <data name="contact_phone" xml:space="preserve">
+    <value>Contact Phone</value>
+  </data>
+  <data name="delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="departure" xml:space="preserve">
+    <value>Departure</value>
+  </data>
+  <data name="depart_name" xml:space="preserve">
+    <value>Depart Name</value>
+  </data>
+  <data name="description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="due_date" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="employees" xml:space="preserve">
+    <value>Employees</value>
+  </data>
+  <data name="fax_number" xml:space="preserve">
+    <value>Fax Number</value>
+  </data>
+  <data name="file" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="files" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="file_number" xml:space="preserve">
+    <value>File Number</value>
+  </data>
+  <data name="first_name" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="flight_number" xml:space="preserve">
+    <value>Flight Number</value>
+  </data>
+  <data name="from_date" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="from_location" xml:space="preserve">
+    <value>From Location</value>
+  </data>
+  <data name="home_phone" xml:space="preserve">
+    <value>Home Phone</value>
+  </data>
+  <data name="host_name" xml:space="preserve">
+    <value>Host Name</value>
+  </data>
+  <data name="hotel_cruise" xml:space="preserve">
+    <value>Hotel / Cruise</value>
+  </data>
+  <data name="id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="job_title" xml:space="preserve">
+    <value>Job Title</value>
+  </data>
+  <data name="lang" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="last_name" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="manager" xml:space="preserve">
+    <value>Manager</value>
+  </data>
+  <data name="mobile" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+  <data name="mobile_phone" xml:space="preserve">
+    <value>Mobile Phone</value>
+  </data>
+  <data name="name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="nights" xml:space="preserve">
+    <value>Nights</value>
+  </data>
+  <data name="notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="priority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="programs" xml:space="preserve">
+    <value>Programs</value>
+  </data>
+  <data name="program_id" xml:space="preserve">
+    <value>Program Id</value>
+  </data>
+  <data name="program_name" xml:space="preserve">
+    <value>Program Name</value>
+  </data>
+  <data name="program_number" xml:space="preserve">
+    <value>Program Number</value>
+  </data>
+  <data name="reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="start_date" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="task_id" xml:space="preserve">
+    <value>Task Id</value>
+  </data>
+  <data name="task_name" xml:space="preserve">
+    <value>Task Name</value>
+  </data>
+  <data name="time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="title" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="total_pay" xml:space="preserve">
+    <value>Total Pay</value>
+  </data>
+  <data name="to_date" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="to_location" xml:space="preserve">
+    <value>To Location</value>
+  </data>
+  <data name="transportation" xml:space="preserve">
+    <value>Transportation</value>
+  </data>
+  <data name="transport_date" xml:space="preserve">
+    <value>Transport Date</value>
+  </data>
+  <data name="travel_date" xml:space="preserve">
+    <value>Travel Date</value>
+  </data>
+  <data name="type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="user_name" xml:space="preserve">
+    <value>User Name</value>
+  </data>
+  <data name="website" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="zip_postal_code" xml:space="preserve">
+    <value>Zip / Postal Code</value>
+  </data>
+  <data name="file_name" xml:space="preserve">
+    <value>File Name</value>
+  </data>
+  <data name="file_status" xml:space="preserve">
+    <value>File Status</value>
+  </data>
+  <data name="assigned_to" xml:space="preserve">
+    <value>Assigned To</value>
+  </data>
+  <data name="total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="new" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="all" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="deferred" xml:space="preserve">
+    <value>Deferred</value>
+  </data>
+  <data name="due_next_6_month" xml:space="preserve">
+    <value>Due Next 6 Month</value>
+  </data>
+  <data name="due_next_month" xml:space="preserve">
+    <value>Due Next Month</value>
+  </data>
+  <data name="due_this_month" xml:space="preserve">
+    <value>Due This Month</value>
+  </data>
+  <data name="due_this_year" xml:space="preserve">
+    <value>Due This Year</value>
+  </data>
+  <data name="due_today" xml:space="preserve">
+    <value>Due Today</value>
+  </data>
+  <data name="high" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="in_progress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="not_started" xml:space="preserve">
+    <value>Not Started</value>
+  </data>
+  <data name="open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="waiting_someone_else" xml:space="preserve">
+    <value>Waiting on  someone else</value>
+  </data>
+  <data name="actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="are_you_sure" xml:space="preserve">
+    <value>Are you sure?</value>
+  </data>
+  <data name="bookings" xml:space="preserve">
+    <value>Bookings</value>
+  </data>
+  <data name="booking_name" xml:space="preserve">
+    <value>Booking Name</value>
+  </data>
+  <data name="complete" xml:space="preserve">
+    <value>% Complete</value>
+  </data>
+  <data name="create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="database" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="delete_user" xml:space="preserve">
+    <value>Delete User</value>
+  </data>
+  <data name="permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="room_list" xml:space="preserve">
+    <value>Room List</value>
+  </data>
+  <data name="task_details" xml:space="preserve">
+    <value>Task Details</value>
+  </data>
+  <data name="Transport" xml:space="preserve">
+    <value>Transport</value>
+  </data>
+  <data name="users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="user_details" xml:space="preserve">
+    <value>User Details</value>
+  </data>
+  <data name="clean" xml:space="preserve">
+    <value>Clean</value>
+  </data>
+  <data name="booking_status" xml:space="preserve">
+    <value>Booking Status</value>
+  </data>
+  <data name="double_price" xml:space="preserve">
+    <value>Double Price</value>
+  </data>
+  <data name="double_rooms" xml:space="preserve">
+    <value>Double Rooms</value>
+  </data>
+  <data name="pax_name" xml:space="preserve">
+    <value>Pax Name</value>
+  </data>
+  <data name="single_price" xml:space="preserve">
+    <value>Single Price</value>
+  </data>
+  <data name="single_rooms" xml:space="preserve">
+    <value>Single Rooms</value>
+  </data>
+  <data name="triple_price" xml:space="preserve">
+    <value>Triple Price</value>
+  </data>
+  <data name="triple_rooms" xml:space="preserve">
+    <value>Triple Rooms</value>
+  </data>
+  <data name="fill_required_fields" xml:space="preserve">
+    <value>Please Fill All Required Fields</value>
+  </data>
+  <data name="clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="accountings" xml:space="preserve">
+    <value>Accountings</value>
+  </data>
+  <data name="action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="addedby" xml:space="preserve">
+    <value>Added By</value>
+  </data>
+  <data name="asc" xml:space="preserve">
+    <value>Ascending</value>
+  </data>
+  <data name="city" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="client_details" xml:space="preserve">
+    <value>Client Details</value>
+  </data>
+  <data name="client_name" xml:space="preserve">
+    <value>Client Name</value>
+  </data>
+  <data name="communication" xml:space="preserve">
+    <value>Communication</value>
+  </data>
+  <data name="cost" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="day_name" xml:space="preserve">
+    <value>Day Name</value>
+  </data>
+  <data name="desc" xml:space="preserve">
+    <value>Descending</value>
+  </data>
+  <data name="double" xml:space="preserve">
+    <value>Double</value>
+  </data>
+  <data name="double_cost" xml:space="preserve">
+    <value>Double Cost </value>
+  </data>
+  <data name="double_sale" xml:space="preserve">
+    <value>Double Sale</value>
+  </data>
+  <data name="hold" xml:space="preserve">
+    <value>Hold</value>
+  </data>
+  <data name="night_cost_price" xml:space="preserve">
+    <value>Night Cost Price</value>
+  </data>
+  <data name="night_sale_price" xml:space="preserve">
+    <value>Night Sale Price</value>
+  </data>
+  <data name="no" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="not_paid" xml:space="preserve">
+    <value>Not Paid</value>
+  </data>
+  <data name="paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="pay" xml:space="preserve">
+    <value>Pay</value>
+  </data>
+  <data name="profit" xml:space="preserve">
+    <value>Profit</value>
+  </data>
+  <data name="quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="remain" xml:space="preserve">
+    <value>Remain</value>
+  </data>
+  <data name="sale_price" xml:space="preserve">
+    <value>Sale Price</value>
+  </data>
+  <data name="sgl" xml:space="preserve">
+    <value>Single</value>
+  </data>
+  <data name="single" xml:space="preserve">
+    <value>Single</value>
+  </data>
+  <data name="single_cost" xml:space="preserve">
+    <value>Single Cost</value>
+  </data>
+  <data name="state" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="supplier" xml:space="preserve">
+    <value>Supplier</value>
+  </data>
+  <data name="Tasks" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="tesk" xml:space="preserve">
+    <value>Task</value>
+  </data>
+  <data name="total_cost" xml:space="preserve">
+    <value>Total Cost</value>
+  </data>
+  <data name="total_dbl_cost" xml:space="preserve">
+    <value>Total Double Cost</value>
+  </data>
+  <data name="total_dbl_sale" xml:space="preserve">
+    <value>Total Double Sale</value>
+  </data>
+  <data name="total_sale" xml:space="preserve">
+    <value>Total Sale</value>
+  </data>
+  <data name="total_sgl_cost" xml:space="preserve">
+    <value>Total Single Cost</value>
+  </data>
+  <data name="total_sgl_sale" xml:space="preserve">
+    <value>Total Single Sale</value>
+  </data>
+  <data name="total_tasks" xml:space="preserve">
+    <value>Total Tasks</value>
+  </data>
+  <data name="total_tpl_cost" xml:space="preserve">
+    <value>Total Triple Cost</value>
+  </data>
+  <data name="total_tpl_sale" xml:space="preserve">
+    <value>Total Triple Sale</value>
+  </data>
+  <data name="triple" xml:space="preserve">
+    <value>Triple</value>
+  </data>
+  <data name="triple_cost" xml:space="preserve">
+    <value>Triple Cost</value>
+  </data>
+  <data name="triple_sale" xml:space="preserve">
+    <value>Triple Sale</value>
+  </data>
+  <data name="arrival_time" xml:space="preserve">
+    <value>Arrival Time</value>
+  </data>
+  <data name="booking" xml:space="preserve">
+    <value>Booking</value>
+  </data>
+  <data name="booking_details" xml:space="preserve">
+    <value>Booking Details</value>
+  </data>
+  <data name="calculator" xml:space="preserve">
+    <value>Calculator</value>
+  </data>
+  <data name="clients" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="departure_time" xml:space="preserve">
+    <value>Departure Time</value>
+  </data>
+  <data name="double_sale_price" xml:space="preserve">
+    <value>Double Sale Price </value>
+  </data>
+  <data name="exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="is_paid" xml:space="preserve">
+    <value>Is Paid</value>
+  </data>
+  <data name="logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="minimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="paid_status" xml:space="preserve">
+    <value>Paid Status</value>
+  </data>
+  <data name="print" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="programes" xml:space="preserve">
+    <value>Programes</value>
+  </data>
+  <data name="refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="roomlist" xml:space="preserve">
+    <value>Room List</value>
+  </data>
+  <data name="sale" xml:space="preserve">
+    <value>Sale</value>
+  </data>
+  <data name="service" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="singe_sale_price" xml:space="preserve">
+    <value>Single Sale Price</value>
+  </data>
+  <data name="theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="total_profit" xml:space="preserve">
+    <value>Total Profit</value>
+  </data>
+  <data name="triple_sale_price" xml:space="preserve">
+    <value>Triple Sale Price</value>
+  </data>
+  <data name="pay_balance" xml:space="preserve">
+    <value>Pay Balance</value>
+  </data>
+  <data name="safe_balance_less" xml:space="preserve">
+    <value>The balance of the safe is insufficient</value>
+  </data>
+  <data name="done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="delete_aviation" xml:space="preserve">
+    <value>Delete Aviation</value>
+  </data>
+  <data name="delete_hotel" xml:space="preserve">
+    <value>Delete Hotel / Cruise</value>
+  </data>
+  <data name="delete_roomlist" xml:space="preserve">
+    <value>Delete Roomlist</value>
+  </data>
+  <data name="delete_service" xml:space="preserve">
+    <value>Delete Service</value>
+  </data>
+  <data name="delete_transport" xml:space="preserve">
+    <value>Delete Transport</value>
+  </data>
+  <data name="load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="salary" xml:space="preserve">
+    <value>Salary</value>
+  </data>
+  <data name="spendings" xml:space="preserve">
+    <value>Spendings</value>
+  </data>
+  <data name="activity_details" xml:space="preserve">
+    <value>Activity Details</value>
+  </data>
+  <data name="contact_details" xml:space="preserve">
+    <value>Contact Details</value>
+  </data>
+  <data name="pick_image" xml:space="preserve">
+    <value>Pick Image</value>
+  </data>
+  <data name="web_page" xml:space="preserve">
+    <value>Web Page</value>
+  </data>
+  <data name="agencies" xml:space="preserve">
+    <value>Agencies</value>
+  </data>
+  <data name="file_details" xml:space="preserve">
+    <value>File Details</value>
+  </data>
+  <data name="pick_files" xml:space="preserve">
+    <value>Pick Files</value>
+  </data>
+  <data name="activities" xml:space="preserve">
+    <value>Activities</value>
+  </data>
+  <data name="activity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="created_by" xml:space="preserve">
+    <value>Created By</value>
+  </data>
+  <data name="day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="day_details" xml:space="preserve">
+    <value>Day Details</value>
+  </data>
+  <data name="day_number" xml:space="preserve">
+    <value>Day Number</value>
+  </data>
+  <data name="aviation_details" xml:space="preserve">
+    <value>Aviation Details</value>
+  </data>
+  <data name="service_details" xml:space="preserve">
+    <value>Service Details</value>
+  </data>
+  <data name="completed_date" xml:space="preserve">
+    <value>Completed Date</value>
+  </data>
+  <data name="copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="passport_number" xml:space="preserve">
+    <value>Passport Number</value>
+  </data>
+  <data name="salary_load" xml:space="preserve">
+    <value>Salary And Load</value>
+  </data>
+  <data name="total_spend" xml:space="preserve">
+    <value>Total Spends</value>
+  </data>
+  <data name="waiting_on_someone_else" xml:space="preserve">
+    <value>Waiting On Someone Else</value>
+  </data>
+  <data name="business_phone" xml:space="preserve">
+    <value>Business Phone</value>
+  </data>
+  <data name="pay_all_and_close" xml:space="preserve">
+    <value>Pay All And Close</value>
+  </data>
+  <data name="aviation_percent" xml:space="preserve">
+    <value>Aviation Percent</value>
+  </data>
+  <data name="aviation_price" xml:space="preserve">
+    <value>Aviation Price</value>
+  </data>
+  <data name="dbl_percent" xml:space="preserve">
+    <value>DBL Percent</value>
+  </data>
+  <data name="dbl_price" xml:space="preserve">
+    <value>DBL Price</value>
+  </data>
+  <data name="hotel_cruise_percent" xml:space="preserve">
+    <value>Hotel / Cruise Percent</value>
+  </data>
+  <data name="hotel_cruise_price" xml:space="preserve">
+    <value>Hotel / Cruise Price</value>
+  </data>
+  <data name="prices" xml:space="preserve">
+    <value>Prices</value>
+  </data>
+  <data name="prices_add" xml:space="preserve">
+    <value>Prices Add</value>
+  </data>
+  <data name="service_percent" xml:space="preserve">
+    <value>Service Percent</value>
+  </data>
+  <data name="service_price" xml:space="preserve">
+    <value>Service Price</value>
+  </data>
+  <data name="sgl_percent" xml:space="preserve">
+    <value>SGL Percent</value>
+  </data>
+  <data name="sgl_price" xml:space="preserve">
+    <value>SGL Price</value>
+  </data>
+  <data name="tpl_percent" xml:space="preserve">
+    <value>TPL Percent</value>
+  </data>
+  <data name="tpl_price" xml:space="preserve">
+    <value>TPL Price</value>
+  </data>
+  <data name="transport_percent" xml:space="preserve">
+    <value>Transport Percent</value>
+  </data>
+  <data name="transport_price" xml:space="preserve">
+    <value>Transport Price</value>
+  </data>
+  <data name="amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="balance" xml:space="preserve">
+    <value>Balance</value>
+  </data>
+  <data name="date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="revenues" xml:space="preserve">
+    <value>Revenues</value>
+  </data>
+  <data name="safe_balance" xml:space="preserve">
+    <value>Safe Balance</value>
+  </data>
+  <data name="spendings_details" xml:space="preserve">
+    <value>Spendings Details</value>
+  </data>
+  <data name="total_amount" xml:space="preserve">
+    <value>Total Amount</value>
+  </data>
+  <data name="total_revenues" xml:space="preserve">
+    <value>Total Revenues</value>
+  </data>
+  <data name="analysis" xml:space="preserve">
+    <value>Analysis</value>
+  </data>
+  <data name="safe" xml:space="preserve">
+    <value>Safe</value>
+  </data>
+  <data name="end_balance" xml:space="preserve">
+    <value>End Balance</value>
+  </data>
+  <data name="start_balance" xml:space="preserve">
+    <value>Start Balance</value>
+  </data>
+  <data name="total_spendings" xml:space="preserve">
+    <value>Total Spendings</value>
+  </data>
+  <data name="total_spends" xml:space="preserve">
+    <value>Total Spends</value>
+  </data>
+  <data name="settelement" xml:space="preserve">
+    <value>Settelement</value>
+  </data>
+  <data name="total_paxs" xml:space="preserve">
+    <value>Total Paxs</value>
+  </data>
+  <data name="view" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="columns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="bars" xml:space="preserve">
+    <value>Bars</value>
+  </data>
+  <data name="pie" xml:space="preserve">
+    <value>Pie</value>
+  </data>
+  <data name="line" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="activity_name" xml:space="preserve">
+    <value>Activity Name</value>
+  </data>
+  <data name="program_details" xml:space="preserve">
+    <value>Program Details</value>
+  </data>
+  <data name="mail" xml:space="preserve">
+    <value>Mail</value>
+  </data>
+  <data name="aviation_cost" xml:space="preserve">
+    <value>Aviation Cost</value>
+  </data>
+  <data name="aviation_sale" xml:space="preserve">
+    <value>Aviation Sale</value>
+  </data>
+  <data name="hotel_cost" xml:space="preserve">
+    <value>Hotel / Cruise Cost</value>
+  </data>
+  <data name="hotel_sale" xml:space="preserve">
+    <value>Hotel / Cruise Sale</value>
+  </data>
+  <data name="program_cost" xml:space="preserve">
+    <value>Program Cost</value>
+  </data>
+  <data name="program_sale" xml:space="preserve">
+    <value>Program Sale</value>
+  </data>
+  <data name="roomlist_cost" xml:space="preserve">
+    <value>RoomList Cost</value>
+  </data>
+  <data name="roomlist_sale" xml:space="preserve">
+    <value>RoomList Sale</value>
+  </data>
+  <data name="service_cost" xml:space="preserve">
+    <value>Service Cost </value>
+  </data>
+  <data name="service_sale" xml:space="preserve">
+    <value>Service Sale</value>
+  </data>
+  <data name="transport_cost" xml:space="preserve">
+    <value>Transport Cost</value>
+  </data>
+  <data name="transport_sale" xml:space="preserve">
+    <value>Transport Sale</value>
+  </data>
+  <data name="hotel_cruise_details" xml:space="preserve">
+    <value>Hotel / Cruise Details</value>
+  </data>
+  <data name="passport_name" xml:space="preserve">
+    <value>Passport</value>
+  </data>
+  <data name="room_list_details" xml:space="preserve">
+    <value>RoomList Details</value>
+  </data>
+  <data name="single_sale" xml:space="preserve">
+    <value>Single Sale</value>
+  </data>
+  <data name="transport_details" xml:space="preserve">
+    <value>Transport Details</value>
+  </data>
+  <data name="enter_value" xml:space="preserve">
+    <value>Enter Value</value>
+  </data>
+  <data name="new_balance" xml:space="preserve">
+    <value>New Balance</value>
+  </data>
+  <data name="return" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="total_paid" xml:space="preserve">
+    <value>Total Paid</value>
+  </data>
+  <data name="tranport_cost" xml:space="preserve">
+    <value>Transportation Cost</value>
+  </data>
+  <data name="names" xml:space="preserve">
+    <value>Names</value>
+  </data>
+  <data name="female" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="gender" xml:space="preserve">
+    <value>Gender</value>
+  </data>
+  <data name="male" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="this_field_required" xml:space="preserve">
+    <value>This Field Is Required</value>
+  </data>
+  <data name="enable_safe" xml:space="preserve">
+    <value>Enable Safe</value>
+  </data>
+  <data name="font_size" xml:space="preserve">
+    <value>Font Size</value>
+  </data>
+  <data name="restor" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="single_sale_price" xml:space="preserve">
+    <value>Sinagle Sale Price</value>
+  </data>
+  <data name="agency_details" xml:space="preserve">
+    <value>Agency  Details</value>
+  </data>
+  <data name="items_per_page" xml:space="preserve">
+    <value>Items Per Page</value>
+  </data>
+  <data name="logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="activate" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="enter_serial_number" xml:space="preserve">
+    <value>Enter Serial Number</value>
+  </data>
+  <data name="fail_to_register" xml:space="preserve">
+    <value>Fail to Register</value>
+  </data>
+  <data name="successfully_registered" xml:space="preserve">
+    <value>Successfully Registered</value>
+  </data>
+  <data name="update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+</root>

@@ -1,0 +1,148 @@
+﻿<UserControl x:Class="Travel_Company.pages.user.UsersCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.user"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0">
+                <Label Content="{lex:Loc Key=user_name}"/>
+                <ComboBox Name="userCombo"
+                          ItemsSource="{Binding}"
+                          TextBoxBase.TextChanged="UserCombo_OnTextChanged"
+                          DisplayMemberPath="user_name"
+                          SelectedValuePath="user_id"
+                          Width="120" Height="25" IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <Border Style="{DynamicResource imag_border}" Margin="10 5" 
+                HorizontalAlignment="Right"
+                MouseDown="new_user_add_btn_click"
+                Name="newContactBtn">
+            <Image Source="../../imgs/new.png" Height="50"></Image>
+
+        </Border>
+
+
+
+        <ListView Name="usersListView" Grid.Row="1"
+                              Grid.ColumnSpan="2" Margin="10"
+                              ItemsSource="{Binding}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{lex:Loc Key=name}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=user_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=type}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=user_type}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=Manager}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsEnabled="False" IsChecked="{Binding Path=t_master}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=aviation}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsEnabled="False" IsChecked="{Binding Path=per_f_aviation}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=transport}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsEnabled="False" IsChecked="{Binding Path=per_f_transport}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=services}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsEnabled="False" IsChecked="{Binding Path=per_f_service}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=hotel_cruise}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsEnabled="False" IsChecked="{Binding Path=per_f_hotel_cruise}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=room_list}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsEnabled="False" IsChecked="{Binding Path=per_f_roomlist}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=bookings}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsEnabled="False" IsChecked="{Binding Path=per_f_booking}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    
+                    <GridViewColumn Header="{lex:Loc Key=actions}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Name="editBt" Style="{DynamicResource imag_border}"
+                                                        MouseDown="edit_users_click"
+                                                         Margin="5 0">
+                                        <Image Height="30" Source="../../imgs/edit.png"></Image>
+                                    </Border>
+
+                                    <Border Name="deleteBtn" Style="{DynamicResource imag_border}"
+                                            MouseDown="delete_users_click"
+                                             Margin="5 0">
+                                        <Image Height="30" Source="../../imgs/delete.png"></Image>
+                                    </Border>
+
+                                    <Border Name="copyBtn" Style="{DynamicResource imag_border}"
+                                            MouseDown="CopyBtn_OnMouseDown"
+                                            Margin="5 0">
+                                        <Image Height="30" Source="../../imgs/copy.png"></Image>
+                                    </Border>
+                                    
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Orientation="Horizontal" Margin="10 0" Grid.Row="2" >
+            <Label Content="{lex:Loc Key=total}"
+                               VerticalAlignment="Center"/>
+            <TextBox x:Name="total" TextAlignment="Center"
+                                 Width="100" Height="25" IsEnabled="False"/>
+        </StackPanel>
+
+
+    </Grid>
+</UserControl>

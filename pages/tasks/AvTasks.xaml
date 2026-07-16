@@ -1,0 +1,155 @@
+﻿<UserControl x:Class="Travel_Company.pages.tasks.AvTasks"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.tasks"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             xmlns:custCtr="clr-namespace:Travel_Company.cust_ctr"
+             Loaded="AvTasks_OnLoaded"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" >
+    <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Separator Height="10" Background="Gray"></Separator>
+
+                        <Label Content="{lex:Loc Key=aviation}" HorizontalAlignment="Center"
+               FontSize="20"></Label>
+
+                        <WrapPanel Margin="10px">
+
+                            <Border BorderThickness="1" BorderBrush="White"
+                                    Padding="5"
+                                    CornerRadius="20 20 0 0">
+                                <StackPanel>
+                                    <Label Grid.Row="1" VerticalAlignment="Center" 
+                                           Content="{lex:Loc Key=travel_date}"></Label>
+
+                                    <DatePicker Name="av_travelDate" Grid.Row="2" Width="100" 
+                                                 Grid.Column="1" />
+
+                                    <Label Name="av_travel_date_req" 
+                                           Content="{lex:Loc Key=this_field_required}" 
+                                           Foreground="Red" Visibility="Collapsed"/>
+                                </StackPanel>
+                            </Border>
+
+
+                            <custCtr:TopHitTextBox x:Name="avFromLocationTB" Width="200" HintText="{lex:Loc Key=from_location}" 
+                                                    IsReq="False"/>
+                            <custCtr:TopHitTextBox x:Name="avToLocationTB" Width="200" HintText="{lex:Loc Key=from_location}" 
+                                                    IsReq="False"/>
+                            <custCtr:TopHitTextBox PreviewTextInput="AvQtyTB_OnPreviewTextInput" x:Name="avQtyTB" HintText="{lex:Loc Key=quantity}" IsReq="False"/>
+                            
+                      
+                            <Viewbox Name="update_viewbox" Visibility="Collapsed"  >
+                                <Button Name="updateBtn" 
+                                        Style="{DynamicResource dangerBtn}"
+                                        Content="{lex:Loc Key=update}" 
+                                        Width="100" Height="40"
+                                        Click="add_av_task_btn_click"></Button>
+                            </Viewbox>
+                             
+                            <Viewbox>
+                                <Button Name="add"  Content="{lex:Loc Key=add}" 
+                                    Width="100" Height="40"
+                                    Click="add_av_task_btn_click"></Button>
+                            </Viewbox>
+
+                        </WrapPanel>
+
+                    </StackPanel>
+
+                    <ListView Grid.Row="1" Name="aviationListView" 
+                              ItemsSource="{Binding}"
+                          SelectionChanged="AviationListView_OnSelectionChanged"
+                >
+                            <ListView.View>
+                                <GridView>
+
+                                    <GridViewColumn Width="60" Header="{lex:Loc Key=no}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label Content="{Binding RelativeSource=
+                                 {RelativeSource FindAncestor, AncestorType={x:Type ListViewItem}},
+                                  Converter={StaticResource IndexConverter}}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+
+
+                                    <GridViewColumn Header="{lex:Loc Key=travel_date}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label Content="{Binding Path=av_t_date}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+                                    <GridViewColumn Header="{lex:Loc Key=from_location}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label Content="{Binding Path=av_from_location}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+                                    <GridViewColumn Header="{lex:Loc Key=to_location}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label Content="{Binding Path=av_to_location}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+
+                                    <GridViewColumn Header="{lex:Loc Key=quantity}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label Content="{Binding Path=av_qty}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+
+                                    <GridViewColumn Header="{lex:Loc Key=created_by}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Label Content="{Binding Path=user_name}"/>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+                                    <GridViewColumn Header="{lex:Loc Key=action}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+
+                                                    <Border   Height="30" 
+                                                      ToolTip="{lex:Loc Key=delete}"  MouseDown="delete_task_md"
+                                                      Style="{DynamicResource imag_border}"
+                                                      >
+                                                
+                                                        <Image Source="../../imgs/delete.png"></Image>
+                                                    </Border>
+
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+
+                </Grid>
+</UserControl>

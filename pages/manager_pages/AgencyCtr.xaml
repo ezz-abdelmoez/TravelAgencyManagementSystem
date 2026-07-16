@@ -1,0 +1,117 @@
+﻿<UserControl x:Class="Travel_Company.pages.manager_pages.AgencyCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.manager_pages"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ComboBox Name="angNameCombo" Height="30" Margin="10 5"
+                      ItemsSource="{Binding}"
+                      SelectedValuePath="agency_id"
+                      DisplayMemberPath="agency_name"/>
+
+            <StackPanel Orientation="Horizontal" Grid.Column="2" Grid.Row="1"
+                        HorizontalAlignment="Right">
+                <Border  ToolTip="{lex:Loc Key=refresh}" 
+                         Style="{DynamicResource imag_border}"
+                         Grid.Row="1" HorizontalAlignment="Right"
+                         Height="80"
+                         Margin="5"
+                         MouseDown="RefreshTask_OnMouseDown" Name="refreshTask">
+                    <Image Source="../../imgs/refresh-button.png"></Image>
+                </Border>
+                <Border Grid.Column="2" ToolTip="{lex:Loc Key=new}" 
+                        Style="{DynamicResource imag_border}"
+                        HorizontalAlignment="Right"
+                        Height="80"
+                        Margin="5"
+                        MouseDown="addAgencyBtn_Click" Name="addNewTask">
+                    <Image Source="../../imgs/new.png"></Image>
+                </Border>
+            </StackPanel>
+        </Grid>
+        <ListView Grid.Row="1" Grid.ColumnSpan="2" Name="agencyListView"
+                  ItemsSource="{Binding}">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{lex:Loc Key=agency_name}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=agency_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=address}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=agency_address}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=mail}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=agency_mail}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=phone}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=agency_phone}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=mobil}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=agency_mobile}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=actions}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border 
+                                            Height="30" ToolTip="{lex:Loc Key=edit}" MouseDown="editAgencyBtn_Click" 
+                                            Margin="10 0">
+                                        <Image Source="../../imgs/edit.png"></Image>
+                                    </Border>
+                                    <Border  Height="30" 
+                                            ToolTip="{lex:Loc Key=delete}"  MouseDown="deleteAgencyBtn_Click">
+                                        <Image Source="../../imgs/delete.png"></Image>
+                                    </Border>
+                                    <Border  Height="30" 
+                                             ToolTip="{lex:Loc Key=copy}"  MouseDown="copyAgencyBtn_Click">
+                                        <Image Source="../../imgs/copy.png"></Image>
+                                    </Border>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+    </Grid>
+</UserControl>

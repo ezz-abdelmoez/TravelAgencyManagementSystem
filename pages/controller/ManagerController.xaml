@@ -1,0 +1,70 @@
+﻿
+    <UserControl x:Class="Travel_Company.pages.controller.ManagerController"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                 xmlns:local="clr-namespace:Travel_Company.pages.controller"
+                 xmlns:lex="http://wpflocalizeextension.codeplex.com"
+                 lex:LocalizeDictionary.DesignCulture="en-US"
+                 lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+                 lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+                 mc:Ignorable="d" 
+                 d:DesignHeight="800" d:DesignWidth="1000">
+    <Grid>
+
+        <!-- <Grid.RowDefinitions> -->
+        <!--     <RowDefinition Height="auto"/> -->
+        <!--     <RowDefinition Height="*"/> -->
+        <!-- </Grid.RowDefinitions> -->
+
+        <StackPanel Orientation="Horizontal" 
+                    HorizontalAlignment="Left" VerticalAlignment="Top">
+
+            <ListBox 
+                     Name="showCtrsListBox"
+                     SelectionChanged="showCtrPage_SelectionChange"
+            >
+
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"
+                                CanHorizontallyScroll="True"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Image Height="30" Source="../../imgs/tasks.png"/>
+                    <Label Content="{lex:Loc Key=tasks}" Foreground="White" FontWeight="Bold"/>
+                </StackPanel>
+
+
+                <!-- <StackPanel Orientation="Horizontal" Margin="5"> -->
+                <!--     <Image Source="/imgs/booking3d.png" Height="30"/> -->
+                <!--     <Label HorizontalAlignment="Center"  -->
+                <!--                Foreground="White" FontWeight="Bold" -->
+                <!--                Content="{lex:Loc Key=booking}"/> -->
+                <!-- </StackPanel> -->
+
+                <StackPanel Orientation="Horizontal" Margin="5">
+                    <Image Height="30" Source="../../imgs/workers.png"/>
+                    <Label Content="{lex:Loc Key=employees}" 
+                       Foreground="White" FontWeight="Bold"/>
+                </StackPanel>
+
+
+            </ListBox>
+
+            <Border x:Name="resetBorder" MouseDown="refresh_border_md"
+                    Margin="10 5" 
+                    Height="80" Style="{DynamicResource imag_border}"
+                    ToolTip="{lex:Loc Key=new}">
+                <Image Source="../../imgs/refresh-button.png" ></Image>
+            </Border>
+        </StackPanel>
+
+        <Grid x:Name="mgCtrCotnainer" Grid.Row="1">
+            
+        </Grid>
+    </Grid>
+</UserControl>

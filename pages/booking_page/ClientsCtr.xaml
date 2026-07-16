@@ -1,0 +1,238 @@
+﻿<UserControl x:Class="Travel_Company.pages.booking_page.ClientsCtr"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.pages.booking_page"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture="en-US"
+             lex:ResxLocalizationProvider.DefaultAssembly="Travel_Company"
+             lex:ResxLocalizationProvider.DefaultDictionary="Langs"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Orientation="Horizontal" Margin="0 0 200 0">
+            
+            <StackPanel Orientation="Vertical" Grid.Column="3" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=file_status}"/>
+                <ComboBox Name="book_stat_combo" Height="30" IsEditable="False" 
+                          SelectionChanged="Book_stat_combo_OnTextChanged"
+                          HorizontalAlignment="Left">
+                    <ComboBoxItem Content="{lex:Loc Key=open}"/>
+                    <ComboBoxItem Content="{lex:Loc Key=close}"/>
+                    <ComboBoxItem Content="{lex:Loc Key=hold}"/>
+                    <ComboBoxItem Content="{lex:Loc Key=all}"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Grid.Column="3" Margin="10 0 0 0"
+                        HorizontalAlignment="Left">
+                <Label Content="{lex:Loc Key=file_number}"/>
+                <ComboBox Name="bookingCombo" Height="30" IsEditable="true" 
+                          SelectionChanged="BookingCombo_OnTextChanged"
+                          HorizontalAlignment="Left"
+                          ItemsSource="{Binding}"
+                          DisplayMemberPath="booking_name"
+                          SelectedValuePath="booking_id">
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0">
+                <Label Content="{lex:Loc Key=client_name}"/>
+                <ComboBox Name="nameCombo" 
+                          ItemsSource="{Binding}"
+                          SelectionChanged="NameCombo_OnTextChanged"
+                          DisplayMemberPath="client_f_name"
+                          SelectedValuePath="client_id"
+                    Height="30" IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0">
+                <Label Content="{lex:Loc Key=mobile_phone}"/>
+                <ComboBox 
+                    Name="mobileCombo"
+                    ItemsSource="{Binding}"
+                    TextBoxBase.TextChanged="MobileCombo_OnTextChanged"
+                    DisplayMemberPath="client_mobile_phone"
+                    SelectedValuePath="client_id"
+                    Height="30" IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0">
+                <Label Content="{lex:Loc Key=city}"/>
+                <ComboBox 
+                    Name="cityCombo"
+                    ItemsSource="{Binding}"
+                   SelectionChanged="NameCombo_OnTextChanged"
+                    DisplayMemberPath="client_city"
+                    SelectedValuePath="client_id"
+                     Height="30" IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0">
+                <Label Content="{lex:Loc Key=state}"/>
+                <ComboBox 
+                    Name="stateCombo"
+                    ItemsSource="{Binding}"
+                    SelectionChanged="NameCombo_OnTextChanged"
+                    DisplayMemberPath="client_state"
+                    SelectedValuePath="client_id"
+                     Height="30" IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Vertical" Margin="10 0 0 0">
+                <Label Content="{lex:Loc Key=country}"/>
+                <ComboBox 
+                    Name="countryCombo"
+                    ItemsSource="{Binding}"
+                    SelectionChanged="NameCombo_OnTextChanged"
+                    DisplayMemberPath="client_country"
+                    SelectedValuePath="client_id"
+                   Height="30" IsEditable="True" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </WrapPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Border x:Name="resetBorder" MouseDown="refresh_md"
+                    Margin="10 5" 
+                    Height="80" Style="{DynamicResource imag_border}"
+                    ToolTip="{lex:Loc Key=new}">
+                <Image Source="../../imgs/refresh-button.png" ></Image>
+            </Border>
+
+            <Border x:Name="addAviationBtn" 
+                    Style="{DynamicResource imag_border}"
+                    Width="80" Height="80"
+                    MouseDown="addClientBtn_Click"
+                     Margin="10 5" 
+                    ToolTip="{lex:Loc Key=new}">
+                <Image Source="../../imgs/new-icon.png"></Image>
+            </Border>
+        </StackPanel>
+        
+
+
+        <ListView Grid.Row="1" Name="clientListView" 
+                  ItemsSource="{Binding}"
+                  
+        >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{lex:Loc Key=client_details}" Width="250">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Image HorizontalAlignment="Center" Width="60"
+                                           Source="{Binding Path=client_img, 
+                                        Converter={StaticResource isPaidConverter}, 
+                                        ConverterParameter=7}"
+                                           Margin="10"/>
+                                    
+                                    <StackPanel Orientation="Vertical">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Label Content="{Binding Path=client_f_name}"/>
+                                            <Label Content="{Binding Path=client_l_name}"/>
+                                        </StackPanel>
+                                        <Label Content="{Binding Path=client_home_phone}"/>
+                                        <Label Content="{Binding Path=client_mobile_phone}"/>
+                                    </StackPanel>
+                                    
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=location}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Path=client_city, 
+                                        StringFormat='City: {0}'}"/>
+                                    <TextBlock Text="{Binding Path=client_state, 
+                                        StringFormat='State: {0}'}"/>
+                                    <TextBlock Text="{Binding Path=client_country, 
+                                        StringFormat='Country: {0}'}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="{lex:Loc Key=communication}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Path=client_email, 
+                                        StringFormat='Email: {0}'}"/>
+                                    <TextBlock Text="{Binding Path=client_zip_code, 
+                                        StringFormat='Zip Code: {0}'}"/>
+                                    <TextBlock Text="{Binding Path=client_fax_num, 
+                                        StringFormat='Fax Number: {0}'}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=passport_number}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=client_pass_num}" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{lex:Loc Key=file_number}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=booking_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="{lex:Loc Key=created_by}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Label Content="{Binding Path=user_name}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="{lex:Loc Key=action}" Width="120">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border ToolTip="{lex:Loc Key=edit}" 
+                                            Style="{DynamicResource imag_border}"
+                                            MouseDown="edit_client_click">
+                                        <Image Height="30" Source="/imgs/edit.png"></Image>
+                                    </Border>
+                                    <Border ToolTip="{lex:Loc Key=delete}" 
+                                            Style="{DynamicResource imag_border}"
+                                            MouseDown="delete_client_click">
+                                        <Image Height="30" Source="/imgs/delete.png"></Image>
+                                    </Border>
+                                    <Border ToolTip="{lex:Loc Key=copy}" 
+                                            Style="{DynamicResource imag_border}"
+                                            MouseDown="copy_client_md">
+                                        <Image Height="30" Source="/imgs/copy.png"></Image>
+                                    </Border>
+                                </StackPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="{lex:Loc Key=total}"/>
+                <TextBox x:Name="totalTB" Width="120"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

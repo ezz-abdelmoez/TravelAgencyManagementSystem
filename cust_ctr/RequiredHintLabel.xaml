@@ -1,0 +1,11 @@
+﻿<UserControl x:Class="Travel_Company.cust_ctr.RequiredHintLabel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.cust_ctr"
+             mc:Ignorable="d" >
+    <Grid>
+        <Label Name="av_from_location_req" Content="{}" Foreground="Red" Visibility="Collapsed"/>
+    </Grid>
+</UserControl>

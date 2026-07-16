@@ -1,0 +1,26 @@
+﻿<UserControl x:Class="Travel_Company.cust_ctr.RightHintTextBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Travel_Company.cust_ctr"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             mc:Ignorable="d" >
+    <Grid>
+        <StackPanel Orientation="Horizontal" Margin="0 10">
+            <Border BorderThickness="1" BorderBrush="White" 
+                    Width="150"
+                    Padding="0 0 10 0"
+                    Margin="0 0 -20 0"
+                    CornerRadius="10 0 0 10">
+                <Label Grid.Row="1" VerticalAlignment="Center" 
+                       Content="{lex:Loc Key=single_sale_price}"></Label>
+            </Border>
+
+            <TextBox Name="singleSalePriceTB"  Grid.Row="4" 
+                     Width="300"
+                     Margin="10 0" Grid.Column="3" />
+        </StackPanel>
+        <Label Name="singleSalePriceReq" Foreground="Red" Visibility="Collapsed"/>
+    </Grid>
+</UserControl>
